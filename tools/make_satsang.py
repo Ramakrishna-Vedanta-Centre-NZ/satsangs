@@ -27,6 +27,12 @@ def fill(t, vals):
     return t
 
 def check(d):
+    if d.get("no_quiz"):   # satsang with a take-home tool instead of a quiz (SAT-003)
+        assert len(d["slides"]) >= 1
+        for k in ("code", "title", "handout_url"):
+            assert d.get(k), "missing " + k
+        assert "\u2014" not in json.dumps(d, ensure_ascii=False), "em dash found in data"
+        return
     q = d["questions"]
     assert len(q) == 25, "expected 25 questions, found %d" % len(q)
     mc = [x for x in q if x["t"] == "mc"]
@@ -92,12 +98,21 @@ def build_answers(d):
 def build_deck(d):
     data = json.dumps(d["slides"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     t = open(os.path.join(HERE, "templates", "deck.template.html"), encoding="utf-8").read()
-    return fill(t, {
+    out = fill(t, {
         "DATA": data, "HANDOUT_URL": d["handout_url"], "TITLE": d["title"],
         "PAGE_KIND": d["page_kind"], "CODE": d["code"], "META_DESC": d["deck"]["meta_desc"],
         "QTITLE": d["qtitle"], "OG_DESC": d["deck"]["og_desc"], "SUBTITLE": d["subtitle"],
         "WHEN_WHERE": d["when_where"],
         "AUDIO": json.dumps(d.get("audio", []), ensure_ascii=False).replace("</", "<\\/")})
+    if d.get("no_quiz"):
+        tool = d["tool"]
+        out = out.replace("then test yourself with the quiz.", "then open the self-review tool for your own year review and plan.")
+        out = out.replace('href="https://www.vedanta.nz/quiz?q=%s" target="_blank" rel="noopener">Take the quiz' % d["code"],
+                          'href="%s" target="_blank" rel="noopener">%s' % (tool["url"], tool["label"][:1].upper() + tool["label"][1:]))
+        out = out.replace("Download the Study Companion (PDF)", d["handout_label"])
+        out = out.replace('<a class="gold" href="https://www.vedanta.nz/quiz?q=%s" target="_blank" rel="noopener">Quiz</a><a href="answers/">Answers</a>' % d["code"],
+                          '<a class="gold" href="%s" target="_blank" rel="noopener">My review tool</a>' % tool["url"])
+    return out
 
 def li(items, tag):
     return "<%s>%s</%s>" % (tag, "".join("<li>%s</li>" % i for i in items), tag)
@@ -244,13 +259,20 @@ def lesson_step(d):
     B("open the slides", base)
     P(T(d.get("handout_desc") or "The Study Companion is a printable handout with the verses, key terms and commentary."))
     B(d["handout_label"], d["handout_url"])
-    H("Test yourself")
-    P(T("A revision quiz of 25 questions. Sign in to keep your score; it will show on your dashboard."))
-    B("take the quiz", "https://www.vedanta.nz/quiz?q=" + d["code"])
-    P(T("After the quiz, read the answers with fuller explanations and a reflection for each question."))
-    B("read the answers", base + "answers/")
-    P(T("See which lessons and quizzes you have completed."))
-    B("my course dashboard", "https://www.vedanta.nz/my-course-dashboard")
+    if d.get("no_quiz"):
+        H("Your take-home tool")
+        P(T(d["tool"]["desc"]))
+        B(d["tool"]["label"], d["tool"]["url"])
+        P(T("See which lessons you have completed."))
+        B("my course dashboard", "https://www.vedanta.nz/my-course-dashboard")
+    else:
+        H("Test yourself")
+        P(T("A revision quiz of 25 questions. Sign in to keep your score; it will show on your dashboard."))
+        B("take the quiz", "https://www.vedanta.nz/quiz?q=" + d["code"])
+        P(T("After the quiz, read the answers with fuller explanations and a reflection for each question."))
+        B("read the answers", base + "answers/")
+        P(T("See which lessons and quizzes you have completed."))
+        B("my course dashboard", "https://www.vedanta.nz/my-course-dashboard")
     import datetime
     over = datetime.date.fromisoformat(d["date"]) < datetime.date.today()
     ev = None if over else c.get("event_embed")   # no point inviting people to an event that is over
@@ -299,7 +321,8 @@ def main():
         json.dump(lesson_step(d), open(os.path.join(a.wix_out, "lesson_step.ricos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("wrote lesson only"); return
     check(d)
-    for sub, content in (("quiz/index.html", build_quiz(d)), ("answers/index.html", build_answers(d)), ("index.html", build_deck(d))):
+    pages = (("index.html", build_deck(d)),) if d.get("no_quiz") else (("quiz/index.html", build_quiz(d)), ("answers/index.html", build_answers(d)), ("index.html", build_deck(d)))
+    for sub, content in pages:
         p = os.path.join(a.repo, d["code"], sub)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w", encoding="utf-8").write(content)
@@ -307,9 +330,10 @@ def main():
     if a.wix_out:
         os.makedirs(a.wix_out, exist_ok=True)
         json.dump(cms_row(d), open(os.path.join(a.wix_out, "cms_row.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        json.dump(study_step(d), open(os.path.join(a.wix_out, "study_step.ricos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if not d.get("no_quiz"):
+            json.dump(study_step(d), open(os.path.join(a.wix_out, "study_step.ricos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            json.dump(answers_step(d), open(os.path.join(a.wix_out, "answers_step.ricos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         json.dump(lesson_step(d), open(os.path.join(a.wix_out, "lesson_step.ricos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        json.dump(answers_step(d), open(os.path.join(a.wix_out, "answers_step.ricos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("wrote Wix files in", a.wix_out)
 
 if __name__ == "__main__":

@@ -1,0 +1,483 @@
+{
+ "series": "New Lynn Satsang",
+ "program": "Satsang Study",
+ "code": "SAT-003",
+ "page_kind": "Satsang",
+ "noun": "satsang",
+ "no_quiz": true,
+ "title": "A Year of Growth",
+ "subtitle": "Looking Back, Looking Forward",
+ "qtitle": "A Year of Growth: Looking Back, Looking Forward",
+ "date": "2026-12-06",
+ "when_where": "Sunday 6 December 2026, 11:00 am to 1:00 pm, Ramakrishna Vedanta Centre, New Lynn. Swami Tadananda, Ramakrishna Vedanta Centre NZ.",
+ "handout_url": "https://ramakrishna-vedanta-centre-nz.github.io/satsangs/SAT-003/SAT-003-My-Year-of-Growth-Handbook.pdf",
+ "handout_label": "Download the handbook: My Year of Growth (PDF)",
+ "recording_url": null,
+ "handout_desc": "The handbook is a printable workbook for reviewing 2026 and planning 2027, with a seven-day guide for the Christmas break and three check-ins through the year.",
+ "tool": {
+  "label": "open the self-review tool",
+  "url": "https://ramakrishna-vedanta-centre-nz.github.io/satsangs/SAT-003/self-review/",
+  "desc": "The interactive Year Review and Plan: rate 2026, set a target for 2027, see the two side by side, get small-step suggestions and print or save your plan. Your answers stay on your own device."
+ },
+ "deck": {
+  "meta_desc": "Self-study slides and notes for the year-end satsang A Year of Growth: Looking Back, Looking Forward, Ramakrishna Vedanta Centre NZ.",
+  "og_desc": "Year-end satsang, 6 December 2026. Self-study slides with notes, Ramakrishna Vedanta Centre NZ."
+ },
+ "cms": {
+  "series": "New Lynn Satsang",
+  "themes": [
+   "Year review",
+   "Self-reflection",
+   "Pancha kosha",
+   "Planning",
+   "Holistic wellbeing"
+  ],
+  "cover_url": "",
+  "slides_download": "https://ramakrishna-vedanta-centre-nz.github.io/satsangs/SAT-003/SAT-003-My-Year-of-Growth-Handbook.pdf",
+  "event_link": "",
+  "summary": "The last satsang of 2026 is a gentle year-end pause. We look back with gratitude, then look honestly and kindly at six areas of life: outer life, and the five koshas of body, energy and habits, mind and emotions, values and wisdom, and inner joy and spiritual life. With words from the Bhagavad Gita, Sri Ramakrishna, Holy Mother, Swami Vivekananda and Swami Ranganathananda, we ask what life is for, rate 2026, set a target for 2027, and make a small, doable plan. The take-home is an interactive self-review tool and a printable handbook for the Christmas break.",
+  "reflection_questions": [
+   "What am I most grateful for in 2026?",
+   "Which of the six areas deserves a little more care in 2027?",
+   "What is the smallest step I would be sure to keep?",
+   "Who will support me, and when will I review my plan?",
+   "Which of the five questions of spiritual growth would I like to answer more warmly next December?"
+  ],
+  "suggested_reading": [
+   "The Bhagavad Gita, chapters 5, 6 and 16",
+   "The Gospel of Sri Ramakrishna",
+   "The Gospel of Holy Mother",
+   "Complete Works of Swami Vivekananda"
+  ],
+  "intro": "The last satsang of 2026 is a gentle pause for reflection. We look back with gratitude, see ourselves honestly and kindly in six areas of life, and make a small, doable plan for 2027. The take-home is an interactive self-review tool and a printable handbook for the Christmas break.",
+  "place": "Sunday 6 December 2026, 11:00 am to 1:00 pm, Ramakrishna Vedanta Centre, New Lynn"
+ },
+ "slides": [
+  {
+   "n": 1,
+   "t": "A Year of Growth: Looking Back, Looking Forward",
+   "on": [
+    "Welcome. This is the last satsang of 2026. The morning is a year-end pause: we look back with gratitude, see ourselves honestly and kindly, and plan a few small, doable steps for 2027.",
+    "The main take-home is the interactive self-review tool, free to use on any phone, tablet or computer. Nothing you enter leaves your own device."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 2,
+   "t": "Our morning together",
+   "on": [
+    "The order of the morning: the usual prayers, then the devotional song He Jagatrata Vishwa Vidhata, then the talk, then a guided meditation, then the song Ramakrishna Sharanam, then arati and prasad.",
+    "The talk is the main part. It is practical: a gentle look back at 2026, an honest picture of where we are in six areas of life, and a small plan for 2027. Everyone gets the self-review tool to use during the Christmas break."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 3,
+   "t": "He Jagatrata Vishwa Vidhata",
+   "on": [
+    "Song: He Jagatrata Vishwa Vidhata, sung together. The words are from the Vedanta NZ Prayer Book (Others, no. 7, page 75), in the Roman spelling used there with 'purna' and 'alakha' as corrected in the Centre's master copy.",
+    "A plain rendering of the meaning, for those who do not know the language: O Protector of the world, Maker of the universe, home of joy and peace. Ocean of love, friend of the lowly, remover of sorrow and want. Eternal, undivided, infinite, without beginning, the perfect and ancient Brahman. Refuge of the world, Lord of the world, worshipped by all, beyond compare, beyond sight, without stain. Friend of our breath of life, Keeper of the three worlds, support of our lives. This is our own plain rendering; the book itself gives no translation."
+   ],
+   "vs": [],
+   "gl": [
+    [
+     "jagatrata / jagat-trata",
+     "protector of the world"
+    ],
+    [
+     "niranjana",
+     "without stain; pure"
+    ],
+    [
+     "Brahman",
+     "the infinite Reality behind everything"
+    ]
+   ],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 4,
+   "t": "One minute of silence",
+   "on": [
+    "One minute of silence. Ring the bell to begin and again to end.",
+    "Invite everyone to sit comfortably, let the breath settle, and let one question rise gently without hurrying to answer it: How has this year really been?",
+    "This quiet minute is the doorway to the whole talk. Review done in a hurry becomes fault-finding; review done after a pause becomes understanding."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 5,
+   "t": "You are the most important person to yourself",
+   "on": [
+    "Gita 6.5: One should save or elevate oneself by oneself. One should not lower oneself. For oneself is verily one's own friend; oneself is verily one's own enemy. The verse is the Centre's own Gita Study translation as used in the Sunday classes.",
+    "The Gita does not say we are alone. It says the first move is ours. We can be our own friend, by looking after body, mind and heart, or our own enemy, by neglect and harshness. A review is an act of friendship with oneself.",
+    "Swami Ranganathananda's words give the measure of progress: not how much we know or do, but whether we love, feel one with others, have peace within and radiate it. We will use these five questions again at the end."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 6,
+   "t": "Looking back with gratitude",
+   "on": [
+    "Looking back with gratitude comes first. Ask everyone silently to bring to mind one thing from 2026 they are thankful for, one thing they learned, and one person who helped them.",
+    "Gratitude is not pretending that everything was good. It is making sure the whole picture is in view before we judge. The tool's first screen has four prompts: grateful for, proud of, what was hard, and what I am ready to let go of. Your words are saved only on your own device."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 7,
+   "t": "Why a year-end review helps",
+   "on": [
+    "Three reasons a review helps. We see more clearly, because a mirror shows without judging. Small things add up, because a year is made of ordinary days. And we choose instead of drifting.",
+    "An example: a traveller who stops at a crossroads to look at the map is not wasting time. The review is that stop.",
+    "Stress that the tool gives a picture, not a score to be proud or ashamed of. Our spiritual tradition teaches self-knowledge as a lifelong practice, always with compassion."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 8,
+   "t": "A map of the whole person",
+   "on": [
+    "Six areas make one whole life: outer life, and the five koshas. The koshas are layers of the person described in the Upanishads: annamaya, the body; pranamaya, the energy and rhythm; manomaya, the mind and emotions; vijnanamaya, the intellect, values and wisdom; and anandamaya, inner joy.",
+    "Why include outer life? Because the outer world is where spiritual practice is tested. A calm morning meditation means more when it reaches how we speak at work and at home.",
+    "Why start from the body? Because the layers support each other. A tired body makes a restless mind; a restless mind makes meditation hard. Looking after the outer layers is not a distraction from the inner life."
+   ],
+   "vs": [],
+   "gl": [
+    [
+     "kosha",
+     "a sheath or layer of the person, from body inwards to joy"
+    ],
+    [
+     "annamaya",
+     "made of food: the body"
+    ],
+    [
+     "pranamaya",
+     "made of vital energy"
+    ],
+    [
+     "manomaya",
+     "made of mind and feeling"
+    ],
+    [
+     "vijnanamaya",
+     "made of discernment and wisdom"
+    ],
+    [
+     "anandamaya",
+     "made of inner joy"
+    ]
+   ],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 9,
+   "t": "Three simple steps",
+   "on": [
+    "How we will work: rate 2026, set a target for 2027, and look at the gaps. The rating scale is 1 to 5: 1 means not at all, 3 means somewhat, 5 means very much.",
+    "The tool puts your 2026 rating and your 2027 target side by side, area by area, with totals, and draws a picture. It then helps you choose two or three focus areas and write a small plan.",
+    "Scan the code to open the tool, or find it on vedanta.nz in My Journey and in the Satsang Study lesson for this satsang. Your answers are kept only on your own device; the tool can print your plan or save it as a file."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 10,
+   "t": "Outer life: daily living",
+   "on": [
+    "Outer life is the first area: work or daily responsibilities, money, family and close relationships, and contribution to others.",
+    "In our spiritual tradition, the outer world is not a distraction from spiritual life; it is the field where it is tested. An example: a person may meditate every morning and still speak harshly to colleagues. The review asks about both.",
+    "Four items, each rated 1 to 5 for 2026 and given a target for 2027. Silent reflection: which relationship deserves more of my time in 2027?"
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 11,
+   "t": "The body: the instrument for everything else",
+   "on": [
+    "Gita 6.17: Yoga becomes a destroyer of sorrow of one whose eating and movements are regulated, whose effort in work is moderate and whose sleep and wakefulness are moderate.",
+    "The Gita's advice is moderation in four things: food, movement, work and sleep. Not extremes. The body is the instrument through which every other practice happens.",
+    "Four items: nourishing food, regular movement, sleep, and looking after health. The tool's suggestions are small, such as adding a vegetable to dinner or a fixed bedtime. This is self-reflection, not medical advice."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 12,
+   "t": "Energy and habits: a steady rhythm",
+   "on": [
+    "Gita 6.35, abridged on the slide: the mind is restless and difficult to restrain, but it is brought under control by abhyasa, steady practice, and vairagya, dispassion.",
+    "Habits are practice in disguise. Whatever we repeat each day becomes our abhyasa, whether we plan it or not. The review asks which repetitions are serving us.",
+    "Prana is the vital energy that moves with breath and rhythm. Four items: a daily rhythm, energy through the day, conscious breathing, and managing screens and busyness."
+   ],
+   "vs": [],
+   "gl": [
+    [
+     "abhyasa",
+     "steady practice; repetition with attention"
+    ],
+    [
+     "vairagya",
+     "dispassion; not being pulled by every desire"
+    ],
+    [
+     "prana",
+     "vital energy, carried by the breath"
+    ]
+   ],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 13,
+   "t": "Mind and emotions: an honest look",
+   "on": [
+    "Mind and emotions has five items, beginning with a plain one: Overall, I was happy this year. Then calm and naming feelings, recovering from stress, kindness to oneself after mistakes, and managing anger, worry and envy.",
+    "There are no wrong answers. A low number is information, not failure. Feelings are information, not verdicts on who we are.",
+    "If the year has been heavy, the tool gently says so too: speak to someone you trust, your doctor or a counsellor. In New Zealand you can call or text 1737 any time, free, to talk with a trained counsellor."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 14,
+   "t": "Values and wisdom: living by what we know",
+   "on": [
+    "Values and wisdom, the vijnanamaya level: learning something new, understanding ourselves better, choices that match our values and conscience, and a healthy self-respect.",
+    "Healthy self-respect is different from pride. It is remembering the worth of the Self within, which does not depend on other people's approval.",
+    "Silent reflection: which of my values did I live best this year, and which did I neglect? The tool suggests small steps such as a short evening journal or writing down your three most important values."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 15,
+   "t": "Inner joy and spiritual life",
+   "on": [
+    "The sixth area, inner joy and spiritual life: meditation, japa or prayer, study, growth in divine qualities, and a sense of meaning and closeness to the Divine.",
+    "Gita 16.3 names some of the divine qualities: vigour, forgiveness, fortitude, purity, freedom from malice, absence of haughtiness. The verse is from the Centre's Gita Study as used on the earlier Diwali satsang; the full verses 16.1 to 3 were studied there.",
+    "Practice is measured by character, not by mood. The tool's last item asks about meaning and closeness to the Divine, and its suggestion is to ask each morning: how can I serve and be useful today?"
+   ],
+   "vs": [],
+   "gl": [
+    [
+     "japa",
+     "repeating a name of God with attention"
+    ],
+    [
+     "swadhyaya",
+     "regular study of uplifting texts"
+    ],
+    [
+     "daivi sampat",
+     "the divine qualities, listed in Gita 16.1 to 3"
+    ]
+   ],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 16,
+   "t": "Why are we here?",
+   "on": [
+    "Sri Ramakrishna on the meaning and purpose of life, from The Gospel of Sri Ramakrishna. In the conversation of 24 August 1882: The goal of life is not the earning of money, but the service of God. Money is not harmful if it is devoted to the service of God.",
+    "In the conversation of 18 August 1883: Our only duty is to seek the Master of the garden and speak to Him. The only purpose of life is to realize God.",
+    "Source note: the dates are those of the conversations as printed in the Gospel; the chapter numbers are still to be added.",
+    "Every area we have looked at serves this purpose: a healthy body, steady energy, a clear mind and good values are the tools. Keep the purpose in view and the plan for 2027 stays honest."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 17,
+   "t": "Rating honestly and kindly",
+   "on": [
+    "How to rate. Think of the whole year. Give your first answer; it is usually the truest. A low number is information, not failure.",
+    "An example: for the item I meditated regularly, meditating three or four times a week through the year is a 3 or a 4. A 5 means very much, as a settled habit. Honest numbers make a useful plan; flattering numbers do not.",
+    "The scale: 1 means not at all, 3 means somewhat, 5 means very much. There is no pass or fail and no comparing with anyone else."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 18,
+   "t": "2026 and 2027, side by side",
+   "on": [
+    "This is how the tool shows your picture: for each area, your 2026 rating and your 2027 target side by side, the gap, and a total. The figures on this slide are examples only.",
+    "The radar picture shows the year as a solid shape and the target as a dashed shape. The space between them is the work ahead, and it is meant to be small and doable.",
+    "The tool picks the three areas with the biggest gaps as suggested focus areas, and you can change them. Bands are Tending, Growing and Flourishing: they describe where you are, not who you are."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 19,
+   "t": "Small steps that stay",
+   "on": [
+    "Four ideas for steps that stay: make them smaller than you think, tie them to something you already do, give them a fixed time and place, and share them with one person.",
+    "Examples taken from the tool's own suggestions: five minutes of slow breathing each morning; phone out of the bedroom; japa linked to a daily walk; a fixed bedtime.",
+    "In our spiritual tradition this is abhyasa, steady practice. Small, regular practice outlasts big enthusiasm."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 20,
+   "t": "Planning: body, energy and habits",
+   "on": [
+    "Examples of small steps for the body and for energy and habits, all taken from the tool's suggestions. Choose one for each area and give it a time.",
+    "A good step is specific: what, when, and how often. 'Walk more' fades; 'walk for 15 minutes after breakfast on Monday, Wednesday and Friday' stays. This is self-care, not medical advice."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 21,
+   "t": "Planning: mind and emotions",
+   "on": [
+    "Examples of small steps for mind and emotions: three small joys placed through the week; naming a feeling in one word; one steadying practice used early on hard days; and speaking to oneself as to a dear friend.",
+    "A gentle word: if the year has been heavy, support is available. Talk to someone you trust, your doctor or a counsellor. In New Zealand you can call or text 1737, any time, free, to speak with a trained counsellor.",
+    "Using the steadying practice early, at the first sign of strain, is far easier than using it at the peak."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 22,
+   "t": "Planning: values and spiritual life",
+   "on": [
+    "Holy Mother's kind assurance, as recorded in the Gospel of Holy Mother: Why should you fear, son? Know that the Master is ever behind you. I too am with you. Why should you fear when I, your mother, am with you? And: As long as I am here, Brahma also is here, Vishnu is here, Jagadamba, Siva and everybody is here.",
+    "She also said, in the same Gospel: Live in holy company. Try to be pure. And everything will be achieved gradually. Pray to the Master. I am with you.",
+    "The point for planning: help is present and offered, but we have to reach out. Holy Mother, Sri Ramakrishna and the whole spiritual family are available to those who turn to them with a prayer, a few minutes of japa, or a visit to satsang.",
+    "Source note: the page or section of each saying in the Gospel of Holy Mother is still to be added. For values and spiritual life, choose one step each, as before."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 23,
+   "t": "Letting go, and a sankalpa",
+   "on": [
+    "Closing the plan. Four things the tool asks: what I am ready to let go of, a word for 2027, a sankalpa, and who will support me, with a date to review.",
+    "A sankalpa is a short resolve, held in the present tense, as if already true: I am steady in my morning practice. It works on the mind quietly.",
+    "Gita 5.11: by giving up attachment, the Karma-yogis undertake work merely through the body, mind, intellect and even the senses for the purification of the heart. We plan, and we work, and we let go of clinging to the outcome."
+   ],
+   "vs": [],
+   "gl": [
+    [
+     "sankalpa",
+     "a short, heartfelt resolve held in the present tense"
+    ],
+    [
+     "karma-yoga",
+     "work done as an offering, without clinging to the result"
+    ]
+   ],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 24,
+   "t": "Over the Christmas break",
+   "on": [
+    "Over the break: take one quiet hour, open the self-review tool, choose two or three focus areas with one small step for each, and print or save the plan. Review it in March, June and September.",
+    "The tool, a printable handbook and these slides are in the Satsang Study lesson for this satsang on vedanta.nz, and the tool is linked in My Journey. The QR code opens the tool directly.",
+    "Everything is free and private. Answers are stored only on the device you use; the Download button saves a file you keep."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 25,
+   "t": "Arise, awake, and how we know we are growing",
+   "on": [
+    "Swami Vivekananda's call, from the Complete Works: Do not despair! Awake, arise and stop not until the goal is reached! And elsewhere: The Upanishads have declared, Arise! Awake! and stop not until the goal is reached.",
+    "Source note: the volume and the lecture of each passage are still to be added.",
+    "How do we know we are growing? Return to Swami Ranganathananda's five questions from the beginning: Can I love others? Can I feel oneness with others? Do I have peace within? Do I radiate it? Am I using both wings, meditation inwards and service outwards?",
+    "No marks and no comparison. A small honest 'a little more than last year' is a good answer."
+   ],
+   "vs": [],
+   "gl": [],
+   "base": [],
+   "deeper": []
+  },
+  {
+   "n": 26,
+   "t": "Meditation, song, arati and prasad",
+   "on": [
+    "Close with a guided meditation: let what we have seen of the year settle into stillness, and carry one step, one word and one sankalpa into 2027.",
+    "Then the song Ramakrishna Sharanam. The words are from the Vedanta NZ Prayer Book (no. 12, page 57), in the book's Roman spelling. A plain rendering: I take refuge in Sri Ramakrishna; only grace; I have come to Your refuge; salutations to the Guru. This rendering is ours, as the book gives no translation.",
+    "Then arati and prasad. Remind everyone where the self-review tool lives: vedanta.nz, in My Journey and in the Satsang Study lesson for this satsang."
+   ],
+   "vs": [],
+   "gl": [
+    [
+     "sharanam",
+     "refuge"
+    ],
+    [
+     "kripa",
+     "grace"
+    ],
+    [
+     "arati",
+     "the waving of lights in worship"
+    ],
+    [
+     "prasad",
+     "blessed food shared after worship"
+    ]
+   ],
+   "base": [],
+   "deeper": []
+  }
+ ]
+}
