@@ -140,7 +140,7 @@ var AREAS=[
  {q:'I grew in kindness, compassion, patience and gratitude.',s:'Choose one divine quality to cultivate this year. Each evening, note one moment you practised it.'},
  {q:'I felt a sense of meaning and purpose and of closeness to the Divine.',s:'Ask each morning: how can I serve and be useful today? Spend time with satsang, seva or a spiritual friend to keep the sense of purpose alive.'}]}
 ];
-var D={step:0,own:{},r:{},t:{},back:{g:'',proud:'',hard:'',letgo:''},goals:{},when:{},focus:null,word:'',sankalpa:'',support:'',review:''};
+var D={step:0,own:{},notes:{},r:{},t:{},back:{g:'',proud:'',hard:'',letgo:''},goals:{},when:{},focus:null,word:'',sankalpa:'',support:'',review:''};
 try{var sv=localStorage.getItem(KEY);if(sv){D=Object.assign(D,JSON.parse(sv))}}catch(e){}
 Object.keys(D.t||{}).forEach(function(k){if(D.r[k]&&D.t[k]<D.r[k])D.t[k]=D.r[k]});
 AREAS.forEach(function(a){a.base=a.items.length});
@@ -204,7 +204,7 @@ function vBack(){return '<div class="eyebrow">Looking back</div><h2>Looking back
 function ownBox(a){var own=D.own[a.id]||[];var h='<div class="ownbox" style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="qt" style="font-size:var(--fs-text)">Add your own question (optional, up to 2)</div><p class="note" style="margin:2px 0 4px">Something that matters to you in this area. It is rated like the others and counts in this area.</p>';
  for(var j=0;j<=own.length&&j<2;j++){h+='<input type="text" maxlength="140" data-own="'+a.id+'" data-slot="'+j+'" value="'+esc(own[j]||'')+'" placeholder="'+(j?'A second question of your own':'Write it as a statement, for example: I made time for a hobby I enjoy.')+'" aria-label="Your own question '+(j+1)+' for '+esc(a.name)+'">'}
  if(own.length<2){var used=own.map(function(x){return x});var ch=(SUG[a.id]||[]).filter(function(x){return used.indexOf(x)<0});if(ch.length){h+='<p class="note" style="margin:8px 0 2px">Or tap one of these suggestions:</p><div class="chips">'+ch.map(function(x){return '<button type="button" class="chip" data-sug="'+a.id+'" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>'}}
- return h+'</div>'}
+ h+='</div><div class="ownbox" style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="qt" style="font-size:var(--fs-text)">Pause and reflect (optional)</div><p class="note" style="margin:2px 0 4px">A few lines on this area, in your own words. Only you can see them.</p><textarea data-note="'+a.id+'" rows="3" maxlength="600" style="width:100%;box-sizing:border-box;font:inherit;font-size:var(--fs-text);padding:12px;border:2px solid var(--line);border-radius:10px" aria-label="Reflection on '+esc(a.name)+'">'+esc((D.notes||{})[a.id]||'')+'</textarea></div>';return h}
 function setOwn(aid,slot,text){var a=AREAS.filter(function(x){return x.id===aid})[0];var own=(D.own[aid]=D.own[aid]||[]);text=String(text||'').trim().slice(0,140);
  var kk=function(n){return key(aid,a.base+n)};
  if(!text){if(slot<own.length){for(var n=slot;n<own.length-1;n++){D.r[kk(n)]=D.r[kk(n+1)];D.t[kk(n)]=D.t[kk(n+1)];if(D.r[kk(n)]==null)delete D.r[kk(n)];if(D.t[kk(n)]==null)delete D.t[kk(n)]}var last=kk(own.length-1);delete D.r[last];delete D.t[last];own.splice(slot,1)}}
@@ -232,7 +232,7 @@ function areaCards(){
   return '<div class="card" style="border-left:7px solid '+COL[a.id][0]+'"><div class="areaH"><h3 style="margin:0;color:'+COL[a.id][0]+'">'+a.name+'</h3><span><b>'+f1(r*2)+'</b> out of 10<span class="chip '+b.c+'">'+b.n+'</span></span></div>'+
   '<div class="meter"><i style="width:'+(r*20)+'%"></i><b style="left:calc('+(t*20)+'% - 1px)"></b></div><div class="note">Target for '+N+': '+f1(t*2)+' out of 10</div>'+suggestions(a)+'</div>'}).join('')}
 function careNote(){var m=AREAS.filter(function(a){return a.id==='mind'})[0];var low=avg(m,'r')>0&&avg(m,'r')<2.3;var hp=(D.r['mind.0']||0)/2;
- if(low||(hp&&hp<=2)){return '<div class="care"><b>A gentle word.</b> If this year was heavy, you are not alone, and asking for support is a sign of strength. Consider talking with someone you trust, your doctor or a counsellor. In New Zealand you can call or text <b>1737</b> at any time, free, to talk with a trained counsellor.</div>'}
+ if(low||(hp&&hp<=2)){return '<div class="care"><b>A gentle word.</b> If this year was heavy, you are not alone, and asking for support is a sign of strength. Consider talking with someone you trust, your doctor or a counsellor. In New Zealand you can call or text <b>1737</b> at any time, free, to talk with a trained counsellor. Some Citizens Advice Bureau branches also run free counselling clinics you can self-refer to: <b>cab.org.nz</b> or <b>0800 367 222</b>.</div>'}
  return ''}
 function f1(x){return x.toFixed(1)}
 function sg(x){return (x>0?'+':'')+f1(x)}
@@ -283,6 +283,7 @@ function report(){
  '<h2>Looking back</h2><p><b>Grateful for:</b> '+esc(D.back.g)+'</p><p><b>Proud of:</b> '+esc(D.back.proud)+'</p><p><b>Hard, and what it taught me:</b> '+esc(D.back.hard)+'</p><p><b>Letting go of:</b> '+esc(D.back.letgo)+'</p>'+
  '<h2>My picture of '+Y+': '+f1(all10('r'))+' out of 10 ('+b.n+'). Target for '+N+': '+f1(all10('t'))+' out of 10</h2><div style="max-width:380px">'+radar()+'</div>'+
  tableCard(true)+
+ AREAS.filter(function(a){return (D.notes||{})[a.id]}).map(function(a){return '<p><b>Reflection, '+esc(a.name)+':</b> '+esc(D.notes[a.id])+'</p>'}).join('')+
  '<h2 class="pb">My plan for '+N+'</h2>'+
  AREAS.filter(function(a){return (D.focus||[]).indexOf(a.id)>-1}).map(function(a){return '<div class="card"><h3>'+a.name+'</h3><p><b>Goal:</b> '+esc(D.goals[a.id])+'</p><p><b>When and how often:</b> '+esc(D.when[a.id])+'</p></div>'}).join('')+
  '<p><b>My word for '+N+':</b> '+esc(D.word)+'</p><p><b>My sankalpa:</b> '+esc(D.sankalpa)+'</p><p><b>Support:</b> '+esc(D.support)+'</p><p><b>Review date:</b> '+esc(D.review)+'</p>';
@@ -322,6 +323,7 @@ function bind(){
   el.oninput=live;el.onchange=commit;el.onpointerup=commit;el.onkeyup=function(e){if(/Arrow|Home|End|Page/.test(e.key))commit()};
  });
  app.querySelectorAll('[data-own]').forEach(function(e){e.onchange=function(){setOwn(e.dataset.own,+e.dataset.slot,e.value);save();var y=window.scrollY;render();window.scrollTo(0,y)}});
+ app.querySelectorAll('[data-note]').forEach(function(e){e.oninput=function(){if(!D.notes)D.notes={};D.notes[e.dataset.note]=e.value;save()}});
  app.querySelectorAll('[data-sug]').forEach(function(e){e.onclick=function(){var own=D.own[e.dataset.sug]||[];setOwn(e.dataset.sug,own.length,e.dataset.t);save();var y=window.scrollY;render();window.scrollTo(0,y)}});
  var yl=document.getElementById('yrlogin');if(yl)yl.onclick=function(){window.parent.postMessage({type:'yr-login'},'*')};
  app.querySelectorAll('[data-b]').forEach(function(e){e.oninput=function(){D.back[e.dataset.b]=e.value;save()}});
@@ -334,7 +336,7 @@ function bind(){
  var r=document.getElementById('rs');if(r)r.onclick=function(){if(confirm('Clear everything and start again?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}}
 document.getElementById('nx').onclick=function(){if(D.step<STEPS-1){D.step++;render()}else{D.step=STEPS-1;window.scrollTo(0,0)}};
 document.getElementById('bk').onclick=function(){if(D.step>0){D.step--;render()}};
-function mergeCloud(d){if(!d||typeof d!=='object')return;var empty=!Object.keys(D.r||{}).length;if((d.ts||0)>(D.ts||0)||empty){var st=D.step;D=d;if(!D.own)D.own={};if(!D.r)D.r={};if(!D.t)D.t={};if(!D.goals)D.goals={};if(!D.when)D.when={};if(!D.back)D.back={};D.step=st;applyOwn();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}}
+function mergeCloud(d){if(!d||typeof d!=='object')return;var empty=!Object.keys(D.r||{}).length;if((d.ts||0)>(D.ts||0)||empty){var st=D.step;D=d;if(!D.own)D.own={};if(!D.notes)D.notes={};if(!D.r)D.r={};if(!D.t)D.t={};if(!D.goals)D.goals={};if(!D.when)D.when={};if(!D.back)D.back={};D.step=st;applyOwn();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}}
 window.addEventListener('message',function(ev){var m=ev.data;if(!m||m.type!=='yr-load')return;CL.signed=!!m.signedIn;if(m.data){try{mergeCloud(typeof m.data==='string'?JSON.parse(m.data):m.data)}catch(e){}}
  render();var sv=document.getElementById('sv');if(sv&&CL.signed)sv.textContent='Saved to your account';if(CL.signed&&D.ts)push()});
 if(window.parent!==window){try{window.parent.postMessage({type:'yr-ready',year:Y},'*')}catch(e){}}
