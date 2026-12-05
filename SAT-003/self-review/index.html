@@ -67,6 +67,11 @@ ul.steps{margin:6px 0 0 18px}ul.steps li{margin:6px 0;font-size:var(--fs-text);l
 .pick{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .pick input{width:22px;height:22px;margin-top:4px;flex:none}
 svg text{font-family:'Noto Sans',sans-serif}
+.own{display:inline-block;font:700 12px 'Noto Sans',sans-serif;color:#fff;background:var(--ac,#6B1414);border-radius:10px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.ownbox input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:var(--fs-text);padding:12px;border:2px solid var(--line);border-radius:10px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chip{font:600 14px/1.35 'Noto Sans',sans-serif;text-align:left;background:#fff;color:#333;border:1.5px solid var(--ac,#6B1414);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:40px}
+.priv{background:#F3F8F3;border:1px solid #C6DCC6;border-radius:12px;padding:12px 14px;font-size:var(--fs-text);line-height:1.7;margin:12px 0}
 .tb{width:100%;border-collapse:collapse;font-size:var(--fs-text);margin:6px 0 10px}
 .tb th{text-align:left;font:700 var(--fs-small) 'Noto Sans',sans-serif;color:var(--mute);padding:6px 4px;border-bottom:2px solid var(--line)}
 .tb th:nth-child(n+2){text-align:center}
@@ -135,11 +140,25 @@ var AREAS=[
  {q:'I grew in kindness, compassion, patience and gratitude.',s:'Choose one divine quality to cultivate this year. Each evening, note one moment you practised it.'},
  {q:'I felt a sense of meaning and purpose and of closeness to the Divine.',s:'Ask each morning: how can I serve and be useful today? Spend time with satsang, seva or a spiritual friend to keep the sense of purpose alive.'}]}
 ];
-var D={step:0,r:{},t:{},back:{g:'',proud:'',hard:'',letgo:''},goals:{},when:{},focus:null,word:'',sankalpa:'',support:'',review:''};
+var D={step:0,own:{},r:{},t:{},back:{g:'',proud:'',hard:'',letgo:''},goals:{},when:{},focus:null,word:'',sankalpa:'',support:'',review:''};
 try{var sv=localStorage.getItem(KEY);if(sv){D=Object.assign(D,JSON.parse(sv))}}catch(e){}
 Object.keys(D.t||{}).forEach(function(k){if(D.r[k]&&D.t[k]<D.r[k])D.t[k]=D.r[k]});
+AREAS.forEach(function(a){a.base=a.items.length});
+var SUG={outer:['I made time for rest, leisure or a hobby I enjoy.','I handled conflict or difficult people with patience.','I kept my home and surroundings clean and orderly.'],
+body:['I spent time outdoors in nature and fresh air.','I rested properly when I was tired or in pain.','I limited sugar, alcohol or other things that do not serve me.'],
+energy:['I began my day calmly, without rushing.','I took short breaks to stretch, walk or rest during the day.','I kept a regular time for relaxation.'],
+mind:['I limited worry and overthinking about the future.','I stayed positive when things did not go as planned.','I made time for something creative or joyful.'],
+wisdom:['I paused to reflect before making important decisions.','I was honest, even when it was difficult.','I forgave someone or let go of an old hurt.'],
+spirit:['I joined satsang or spiritual gatherings regularly.','I offered my work as service (seva) to the Divine.','I kept a few minutes of silence or prayer each day.']};
+function applyOwn(){if(!D.own||typeof D.own!=='object')D.own={};AREAS.forEach(function(a){a.items=a.items.slice(0,a.base);(D.own[a.id]||[]).slice(0,2).forEach(function(q){if(q&&String(q).trim())a.items.push({q:String(q).trim(),s:'',custom:true})})})}
+applyOwn();
+var CL={signed:null,t:0};
 var RET=false;try{RET=!!(sv&&(D.step>0||Object.keys(D.r).length>0))}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D));document.getElementById('sv').textContent='Saved on this device'}catch(e){document.getElementById('sv').textContent='Not saved (private mode)'}}
+function summ(){try{var o={};AREAS.forEach(function(a){o[a.id]=Math.round(s10(a,'r')*10)/10});return {overall:Math.round(all10('r')*10)/10,overallTarget:Math.round(all10('t')*10)/10,avgGap:Math.round(avgGap()*10)/10,areaScores:JSON.stringify(o)}}catch(e){return {overall:0,overallTarget:0,avgGap:0,areaScores:'{}'}}}
+function push(){if(!(window.parent!==window&&CL.signed))return;try{var m=summ();window.parent.postMessage({type:'yr-save',year:Y,state:JSON.stringify(D),overall:m.overall,overallTarget:m.overallTarget,avgGap:m.avgGap,areaScores:m.areaScores},'*')}catch(e){}}
+function save(){D.ts=Date.now();var sv=document.getElementById('sv');
+ try{localStorage.setItem(KEY,JSON.stringify(D));sv.textContent=CL.signed?'Saved to your account':'Saved on this device'}catch(e){sv.textContent=CL.signed?'Saved to your account':'Not saved (private mode)'}
+ if(window.parent!==window&&CL.signed){clearTimeout(CL.t);CL.t=setTimeout(push,1200)}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var COL={back:['#9C6B14','#F7EBC8'],outer:['#A33A5B','#F8E4EA'],body:['#2E6B4F','#E3F0E8'],energy:['#2E6B4F','#E3F0E8'],mind:['#2F5D8A','#E4EDF6'],wisdom:['#5B3F8C','#ECE6F5'],spirit:['#C2571A','#FBE9DC'],end:['#6B1414','#F3E1E1']};
 var STEPS=2+AREAS.length+2; // welcome, back, areas, results, plan
@@ -182,17 +201,26 @@ function vBack(){return '<div class="eyebrow">Looking back</div><h2>Looking back
  '<label class="f" for="b2">What moment or achievement am I proud of?</label><textarea id="b2" data-b="proud">'+esc(D.back.proud)+'</textarea>'+
  '<label class="f" for="b3">What was hard this year, and what did it teach me?</label><textarea id="b3" data-b="hard">'+esc(D.back.hard)+'</textarea>'+
  '<label class="f" for="b4">What am I ready to let go of?</label><textarea id="b4" data-b="letgo">'+esc(D.back.letgo)+'</textarea>'}
+function ownBox(a){var own=D.own[a.id]||[];var h='<div class="ownbox" style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="qt" style="font-size:var(--fs-text)">Add your own question (optional, up to 2)</div><p class="note" style="margin:2px 0 4px">Something that matters to you in this area. It is rated like the others and counts in this area.</p>';
+ for(var j=0;j<=own.length&&j<2;j++){h+='<input type="text" maxlength="140" data-own="'+a.id+'" data-slot="'+j+'" value="'+esc(own[j]||'')+'" placeholder="'+(j?'A second question of your own':'Write it as a statement, for example: I made time for a hobby I enjoy.')+'" aria-label="Your own question '+(j+1)+' for '+esc(a.name)+'">'}
+ if(own.length<2){var used=own.map(function(x){return x});var ch=(SUG[a.id]||[]).filter(function(x){return used.indexOf(x)<0});if(ch.length){h+='<p class="note" style="margin:8px 0 2px">Or tap one of these suggestions:</p><div class="chips">'+ch.map(function(x){return '<button type="button" class="chip" data-sug="'+a.id+'" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>'}}
+ return h+'</div>'}
+function setOwn(aid,slot,text){var a=AREAS.filter(function(x){return x.id===aid})[0];var own=(D.own[aid]=D.own[aid]||[]);text=String(text||'').trim().slice(0,140);
+ var kk=function(n){return key(aid,a.base+n)};
+ if(!text){if(slot<own.length){for(var n=slot;n<own.length-1;n++){D.r[kk(n)]=D.r[kk(n+1)];D.t[kk(n)]=D.t[kk(n+1)];if(D.r[kk(n)]==null)delete D.r[kk(n)];if(D.t[kk(n)]==null)delete D.t[kk(n)]}var last=kk(own.length-1);delete D.r[last];delete D.t[last];own.splice(slot,1)}}
+ else if(slot<own.length)own[slot]=text;else if(own.length<2)own.push(text);
+ applyOwn()}
 function vArea(i){var a=AREAS[i];
  var h='<div class="eyebrow">Area '+(i+1)+' of '+AREAS.length+'</div><div class="areaH"><h2>'+a.name+'</h2></div><div class="sk">'+a.sk+'</div><p class="note" style="margin-top:6px">'+a.intro+'</p><div class="card" style="border-top:6px solid var(--ac)">';
  a.items.forEach(function(it,j){var k=key(a.id,j);
-  h+='<div class="q"><div class="qt">'+esc(it.q)+'</div>'+
+  h+='<div class="q"><div class="qt">'+esc(it.q)+(it.custom?'<span class="own">Your own</span>':'')+'</div>'+
   '<div class="row"><span class="lab">'+Y+'</span>'+scale(k,'r',D.r[k])+'</div>'+
   '<div class="row"><span class="lab t">Target '+N+'</span>'+scale(k,'t',D.t[k])+'</div>'+
   (j===0?'<div class="legend"><span>1 Not at all</span><span>5 Somewhat</span><span>10 Very much</span></div>':'')+'</div>'});
- h+='</div><p class="note">Choose your own target for '+N+' for each item, whatever feels honest and reachable. The small mark on the target line shows your '+Y+' rating, and your target can be at that mark or to its right. If you leave a target blank, it stays the same as your rating.</p>';return h}
+ h+=ownBox(a)+'</div><p class="note">Choose your own target for '+N+' for each item, whatever feels honest and reachable. The small mark on the target line shows your '+Y+' rating, and your target can be at that mark or to its right. If you leave a target blank, it stays the same as your rating.</p>';return h}
 function suggestions(a){
  var rows=[];a.items.forEach(function(it,j){var k=key(a.id,j);var r=(D.r[k]||0)/2,t=Math.max(D.t[k]||0,D.r[k]||0)/2;rows.push({it:it,r:r,gap:t-r})});
- var need=rows.filter(function(x){return x.r&&(x.r<=3||x.gap>=2)}).sort(function(x,y){return (y.gap-x.gap)||(x.r-y.r)}).slice(0,2);
+ var need=rows.filter(function(x){return x.r&&x.it.s&&(x.r<=3||x.gap>=2)}).sort(function(x,y){return (y.gap-x.gap)||(x.r-y.r)}).slice(0,2);
  var strong=rows.filter(function(x){return x.r>=4});
  var h='';
  if(need.length){h+='<ul class="steps">'+need.map(function(x){return '<li><b>Small step:</b> '+esc(x.it.s)+'</li>'}).join('')+'</ul>'}
@@ -263,9 +291,12 @@ function render(){
  var s=D.step,h;D.max=Math.max(D.max||0,D.step);
  if(s===0)h=vWelcome();else if(s===1)h=vBack();else if(s<2+AREAS.length)h=vArea(s-2);else if(s===2+AREAS.length)h=vResults();else h=vPlan();
  if(RET&&D.step>0&&D.step<STEPS-1){var _n=0,_t=0;AREAS.forEach(function(a){a.items.forEach(function(it,i){_t++;if(D.r[key(a.id,i)])_n++})});
-  h='<div class="card soft" id="wb"><b>Welcome back.</b> Your answers are saved on this device, so you can pause and return any day. '+(_n?'You have rated '+_n+' of '+_t+' items so far. ':'')+'<button class="btn alt" id="wbx" type="button" style="margin-top:8px">Got it</button></div>'+h}
- if(s>=1&&s<STEPS-1)h+='<div style="text-align:center;margin:22px 0 8px"><button class="btn alt" id="sfl" type="button">Save and finish later</button><p class="note" style="margin-top:6px">Saved automatically as you go. Return any day on this phone.</p></div>';
- if(s===0&&D.max>0)h='<div class="card soft"><b>Welcome back.</b> Your answers are saved on this device.<br><button class="btn" id="cont" type="button" style="margin-top:8px">Continue where I left off</button> <button class="btn alt" id="fresh" type="button" style="margin-top:8px">Start a fresh review</button></div>'+h;
+  h='<div class="card soft" id="wb"><b>Welcome back.</b> Your answers are saved '+(CL.signed?'to your account and on this device':'on this device')+', so you can pause and return any day. '+(_n?'You have rated '+_n+' of '+_t+' items so far. ':'')+'<button class="btn alt" id="wbx" type="button" style="margin-top:8px">Got it</button></div>'+h}
+ if(s>=1&&s<STEPS-1)h+='<div style="text-align:center;margin:22px 0 8px"><button class="btn alt" id="sfl" type="button">Save and finish later</button><p class="note" style="margin-top:6px">Saved automatically as you go. '+(CL.signed?'Return any day, on any device where you sign in.':'Return any day on this phone.')+'</p></div>';
+ if(s===0){var emb=window.parent!==window;
+  var acc=emb?(CL.signed===false?'<div class="priv"><b>Save your review to your account.</b> Sign in once and your review is kept safely, so you can return from any phone or computer, and open it again next year.<br><button class="btn" id="yrlogin" type="button" style="margin-top:8px">Sign in to save</button><p class="note" style="margin:8px 0 0">Your review is private to you. It is stored securely, and you can only see it when you are signed in. The Centre does not read or share individual reviews.</p></div>':(CL.signed?'<div class="priv"><b>Your review is saved to your account.</b> It is private to you. It is stored securely, and you can only see it when you are signed in. The Centre does not read or share individual reviews.</div>':'')):'<div class="priv"><b>Want your review kept safely?</b> To save it to your account and return from any device, open it at <a href="https://www.vedanta.nz/year-review" target="_top">vedanta.nz/year-review</a> and sign in.</div>';
+  h+=acc}
+ if(s===0&&D.max>0)h='<div class="card soft"><b>Welcome back.</b> Your answers are saved '+(CL.signed?'to your account and on this device':'on this device')+'.<br><button class="btn" id="cont" type="button" style="margin-top:8px">Continue where I left off</button> <button class="btn alt" id="fresh" type="button" style="margin-top:8px">Start a fresh review</button></div>'+h;
  var _k=s===1?'back':(s>=2&&s<2+AREAS.length?AREAS[s-2].id:'end');document.body.style.setProperty('--ac',COL[_k][0]);document.body.style.setProperty('--acl',COL[_k][1]);
  document.getElementById('app').innerHTML=h;
  var _f=document.getElementById('fresh');if(_f)_f.onclick=function(){if(confirm('Clear everything and start a fresh review? This cannot be undone. If you want a copy, use Download my review on the results page first.')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
@@ -290,6 +321,9 @@ function bind(){
    save();var y=window.scrollY;render();window.scrollTo(0,y)}
   el.oninput=live;el.onchange=commit;el.onpointerup=commit;el.onkeyup=function(e){if(/Arrow|Home|End|Page/.test(e.key))commit()};
  });
+ app.querySelectorAll('[data-own]').forEach(function(e){e.onchange=function(){setOwn(e.dataset.own,+e.dataset.slot,e.value);save();var y=window.scrollY;render();window.scrollTo(0,y)}});
+ app.querySelectorAll('[data-sug]').forEach(function(e){e.onclick=function(){var own=D.own[e.dataset.sug]||[];setOwn(e.dataset.sug,own.length,e.dataset.t);save();var y=window.scrollY;render();window.scrollTo(0,y)}});
+ var yl=document.getElementById('yrlogin');if(yl)yl.onclick=function(){window.parent.postMessage({type:'yr-login'},'*')};
  app.querySelectorAll('[data-b]').forEach(function(e){e.oninput=function(){D.back[e.dataset.b]=e.value;save()}});
  app.querySelectorAll('[data-g]').forEach(function(e){e.oninput=function(){D.goals[e.dataset.g]=e.value;save()}});
  app.querySelectorAll('[data-w2]').forEach(function(e){e.oninput=function(){D.when[e.dataset.w2]=e.value;save()}});
@@ -300,6 +334,10 @@ function bind(){
  var r=document.getElementById('rs');if(r)r.onclick=function(){if(confirm('Clear everything and start again?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}}
 document.getElementById('nx').onclick=function(){if(D.step<STEPS-1){D.step++;render()}else{D.step=STEPS-1;window.scrollTo(0,0)}};
 document.getElementById('bk').onclick=function(){if(D.step>0){D.step--;render()}};
+function mergeCloud(d){if(!d||typeof d!=='object')return;var empty=!Object.keys(D.r||{}).length;if((d.ts||0)>(D.ts||0)||empty){var st=D.step;D=d;if(!D.own)D.own={};if(!D.r)D.r={};if(!D.t)D.t={};if(!D.goals)D.goals={};if(!D.when)D.when={};if(!D.back)D.back={};D.step=st;applyOwn();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}}
+window.addEventListener('message',function(ev){var m=ev.data;if(!m||m.type!=='yr-load')return;CL.signed=!!m.signedIn;if(m.data){try{mergeCloud(typeof m.data==='string'?JSON.parse(m.data):m.data)}catch(e){}}
+ render();var sv=document.getElementById('sv');if(sv&&CL.signed)sv.textContent='Saved to your account';if(CL.signed&&D.ts)push()});
+if(window.parent!==window){try{window.parent.postMessage({type:'yr-ready',year:Y},'*')}catch(e){}}
 render();
 })();
 </script></body></html>
