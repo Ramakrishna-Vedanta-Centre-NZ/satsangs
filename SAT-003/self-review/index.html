@@ -186,25 +186,31 @@ function suggestions(a){
  return h}
 function areaCards(){
  return AREAS.map(function(a){var r=avg(a,'r'),t=tAvg(a),b=band(r);
-  return '<div class="card"><div class="areaH"><h3 style="margin:0">'+a.name+'</h3><span><b>'+r.toFixed(1)+'</b> of 5<span class="chip '+b.c+'">'+b.n+'</span></span></div>'+
-  '<div class="meter"><i style="width:'+(r*20)+'%"></i><b style="left:calc('+(t*20)+'% - 1px)"></b></div><div class="note">Target for '+N+': '+t.toFixed(1)+'</div>'+suggestions(a)+'</div>'}).join('')}
+  return '<div class="card"><div class="areaH"><h3 style="margin:0">'+a.name+'</h3><span><b>'+f1(r*2)+'</b> out of 10<span class="chip '+b.c+'">'+b.n+'</span></span></div>'+
+  '<div class="meter"><i style="width:'+(r*20)+'%"></i><b style="left:calc('+(t*20)+'% - 1px)"></b></div><div class="note">Target for '+N+': '+f1(t*2)+' out of 10</div>'+suggestions(a)+'</div>'}).join('')}
 function careNote(){var m=AREAS.filter(function(a){return a.id==='mind'})[0];var low=avg(m,'r')>0&&avg(m,'r')<2.3;var hp=D.r['mind.0'];
  if(low||(hp&&hp<=2)){return '<div class="care"><b>A gentle word.</b> If this year was heavy, you are not alone, and asking for support is a sign of strength. Consider talking with someone you trust, your doctor or a counsellor. In New Zealand you can call or text <b>1737</b> at any time, free, to talk with a trained counsellor.</div>'}
  return ''}
+function f1(x){return x.toFixed(1)}
+function sg(x){return (x>0?'+':'')+f1(x)}
+function s10(a,which){return (which==='r'?avg(a,'r'):tAvg(a))*2}
+function all10(which){var s=0,n=0;AREAS.forEach(function(a){a.items.forEach(function(it,i){var k=key(a.id,i);var v=which==='r'?D.r[k]:(D.t[k]||D.r[k]);if(v){s+=v;n++}})});return n?s/n*2:0}
+function avgGap(){var g=0;AREAS.forEach(function(a){g+=s10(a,'t')-s10(a,'r')});return g/AREAS.length}
 function pts(a,which){var s=0;a.items.forEach(function(it,i){var k=key(a.id,i);s+=(which==='r'?(D.r[k]||0):(D.t[k]||D.r[k]||0))});return s}
 function tableCard(full){
- var tr=0,tt=0,tm=0;
- var rows=AREAS.map(function(a){var r=pts(a,'r'),t=pts(a,'t'),m=a.items.length*5;tr+=r;tt+=t;tm+=m;var g=t-r;
-  return '<tr><td>'+a.name+'</td><td class="n">'+r+' <span class="of">of '+m+'</span></td><td class="n tg">'+t+' <span class="of">of '+m+'</span></td><td class="n">'+(g>0?'+':'')+g+'</td></tr>'}).join('');
+ var rows=AREAS.map(function(a){var r=s10(a,'r'),t=s10(a,'t');
+  return '<tr><td>'+a.name+'</td><td class="n">'+f1(r)+' <span class="of">/ 10</span></td><td class="n tg">'+f1(t)+' <span class="of">/ 10</span></td><td class="n">'+sg(t-r)+'</td></tr>'}).join('');
+ var R=all10('r'),T=all10('t');
  var h='<table class="tb"><thead><tr><th>Area</th><th>'+Y+'</th><th>Target '+N+'</th><th>Gap</th></tr></thead><tbody>'+rows+
- '<tr class="tot"><td>Total</td><td class="n">'+tr+' <span class="of">of '+tm+'</span></td><td class="n tg">'+tt+' <span class="of">of '+tm+'</span></td><td class="n">'+(tt-tr>0?'+':'')+(tt-tr)+'</td></tr></tbody></table>';
+ '<tr class="tot"><td>Overall</td><td class="n">'+f1(R)+' <span class="of">/ 10</span></td><td class="n tg">'+f1(T)+' <span class="of">/ 10</span></td><td class="n">'+sg(T-R)+'</td></tr>'+
+ '<tr class="tot"><td colspan="3">Average gap across the six areas</td><td class="n">'+sg(avgGap())+'</td></tr></tbody></table>';
  var d='';
  AREAS.forEach(function(a){d+='<table class="tb sm"><thead><tr><th>'+a.name+'</th><th>'+Y+'</th><th>'+N+'</th></tr></thead><tbody>'+a.items.map(function(it,i){var k=key(a.id,i);return '<tr><td>'+esc(it.q)+'</td><td class="n">'+(D.r[k]||'-')+'</td><td class="n tg">'+(D.t[k]||D.r[k]||'-')+'</td></tr>'}).join('')+'</tbody></table>'});
  return h+(full?d:'<details class="dt"><summary>See every question, side by side</summary>'+d+'</details>')}
 function vResults(){var t=total(),b=band(t[0]/t[1]*5);var done=AREAS.every(answered);
  var h='<div class="eyebrow">Your results</div><h2>Your picture of '+Y+'</h2>';
  if(!done){h+='<div class="care">Some items are not rated yet, so this picture is partial. Go back to complete them, or continue.</div>'}
- h+='<div class="card" style="text-align:center"><div class="big">'+t[0]+' <span style="font-size:20px;color:#5E5446">of '+t[1]+'</span></div><div>Overall <span class="chip '+b.c+'">'+b.n+'</span></div><p class="note" style="margin:6px 0 0">This is a mirror to help you see, not a mark to judge yourself by.</p></div>'+
+ h+='<div class="card" style="text-align:center"><div class="big">'+f1(all10('r'))+' <span style="font-size:20px;color:#5E5446">out of 10</span></div><div>Overall <span class="chip '+b.c+'">'+b.n+'</span></div><p class="note" style="margin:6px 0 0">Your target for '+N+': <b>'+f1(all10('t'))+'</b> out of 10. Average gap: <b>'+sg(avgGap())+'</b> points.</p><p class="note" style="margin:6px 0 0">This is a mirror to help you see, not a mark to judge yourself by.</p></div>'+
  '<div class="card"><h3 style="margin-top:0">'+Y+' and your target for '+N+', side by side</h3>'+tableCard(false)+'</div>'+
  '<div class="card">'+radar()+'</div>'+careNote()+'<h3>Area by area, with small steps</h3>'+areaCards();
  var top=ranked().slice(0,3);
@@ -213,7 +219,7 @@ function vResults(){var t=total(),b=band(t[0]/t[1]*5);var done=AREAS.every(answe
 function vPlan(){
  var rk=ranked();if(!D.focus){D.focus=rk.slice(0,3).map(function(x){return x.a.id})}
  var h='<div class="eyebrow">Your plan</div><h2>My plan for '+N+'</h2><p class="note">Choose two or three areas only. Small, steady steps last longer than big resolutions.</p><div class="card">';
- rk.forEach(function(x){var on=D.focus.indexOf(x.a.id)>-1;h+='<label class="pick"><input type="checkbox" data-f="'+x.a.id+'"'+(on?' checked':'')+'><span><b>'+x.a.name+'</b><br><span class="note">Now '+x.avg.toFixed(1)+', target '+tAvg(x.a).toFixed(1)+'</span></span></label>'});
+ rk.forEach(function(x){var on=D.focus.indexOf(x.a.id)>-1;h+='<label class="pick"><input type="checkbox" data-f="'+x.a.id+'"'+(on?' checked':'')+'><span><b>'+x.a.name+'</b><br><span class="note">Now '+f1(x.avg*2)+', target '+f1(tAvg(x.a)*2)+' (out of 10)</span></span></label>'});
  h+='</div>';
  AREAS.forEach(function(a){if(D.focus.indexOf(a.id)<0)return;
   var tip='';a.items.forEach(function(it,j){});
@@ -232,7 +238,7 @@ function report(){
  var t=total(),b=band(t[0]/t[1]*5);
  var h='<h1>My Year Review and Plan '+Y+' to '+N+'</h1><p>Ramakrishna Vedanta Centre NZ, vedanta.nz. Private to me.</p>'+
  '<h2>Looking back</h2><p><b>Grateful for:</b> '+esc(D.back.g)+'</p><p><b>Proud of:</b> '+esc(D.back.proud)+'</p><p><b>Hard, and what it taught me:</b> '+esc(D.back.hard)+'</p><p><b>Letting go of:</b> '+esc(D.back.letgo)+'</p>'+
- '<h2>My picture of '+Y+': '+t[0]+' of '+t[1]+' ('+b.n+')</h2><div style="max-width:380px">'+radar()+'</div>'+
+ '<h2>My picture of '+Y+': '+f1(all10('r'))+' out of 10 ('+b.n+'). Target for '+N+': '+f1(all10('t'))+' out of 10</h2><div style="max-width:380px">'+radar()+'</div>'+
  tableCard(true)+
  '<h2 class="pb">My plan for '+N+'</h2>'+
  AREAS.filter(function(a){return (D.focus||[]).indexOf(a.id)>-1}).map(function(a){return '<div class="card"><h3>'+a.name+'</h3><p><b>Goal:</b> '+esc(D.goals[a.id])+'</p><p><b>When and how often:</b> '+esc(D.when[a.id])+'</p></div>'}).join('')+
