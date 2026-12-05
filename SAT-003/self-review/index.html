@@ -31,11 +31,12 @@ p{margin-bottom:10px}
 .row{display:flex;align-items:center;gap:8px;margin:6px 0}
 .lab{width:74px;font-size:var(--fs-small);font-weight:700;color:var(--mute);flex:none}
 .lab.t{color:var(--ac)}
+.rng{display:flex;align-items:center;gap:10px;flex:1}.rng input{flex:1;height:44px;accent-color:var(--ac);background:transparent;margin:0}.rng output{width:44px;text-align:center;font:800 var(--fs-btn) 'Noto Sans',sans-serif;color:var(--mute);border:1.5px solid var(--line);border-radius:10px;padding:9px 0;background:#fff}.rng.set output{background:var(--ac);border-color:var(--ac);color:#fff}.rng.tg.set output{background:var(--acl);color:var(--ac);border-color:var(--ac)}.rng:not(.set) input{opacity:.55}.rng.dis{opacity:.45}
 .scale{display:flex;gap:6px;flex:1}
 .scale button{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:600 var(--fs-btn) 'Noto Sans',sans-serif;color:var(--ink);cursor:pointer}
 .scale button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .scale.tg button.on{background:var(--acl);border-color:var(--ac);color:var(--ac);font-weight:800}
-.legend{display:flex;justify-content:space-between;font-size:var(--fs-micro);color:var(--mute);margin:2px 0 0 82px}
+.legend{display:flex;justify-content:space-between;font-size:var(--fs-micro);color:var(--mute);margin:2px 54px 0 82px}
 textarea,input[type=text],input[type=date]{width:100%;font:400 var(--fs-field)/1.5 'Noto Sans',sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
 textarea{min-height:84px;resize:vertical}
 label.f{display:block;font-weight:600;font-size:var(--fs-body);margin:14px 0 6px}
@@ -84,7 +85,7 @@ details.dt summary{cursor:pointer;font-weight:700;color:var(--maroon);margin:6px
 (function(){
 var P=new URLSearchParams(location.search);
 var Y=parseInt(P.get('y'))||2026, N=Y+1;
-var KEY='rvc-year-review-'+Y;
+var KEY='rvc-year-review-'+Y+'-s10';
 var AREAS=[
 {id:'outer',name:'Outer life',sk:'Vyavahāra, daily living',intro:'Work, money, family and the people around us. The outer world is where much of our spiritual practice is tested and refined.',
  items:[
@@ -133,12 +134,12 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 var COL={back:['#9C6B14','#F7EBC8'],outer:['#A33A5B','#F8E4EA'],body:['#2E6B4F','#E3F0E8'],energy:['#2E6B4F','#E3F0E8'],mind:['#2F5D8A','#E4EDF6'],wisdom:['#5B3F8C','#ECE6F5'],spirit:['#C2571A','#FBE9DC'],end:['#6B1414','#F3E1E1']};
 var STEPS=2+AREAS.length+2; // welcome, back, areas, results, plan
 function key(a,i){return a+'.'+i}
-function avg(a,which){var s=0,n=0;a.items.forEach(function(it,i){var v=(which==='r'?D.r:D.t)[key(a.id,i)];if(v){s+=v;n++}});return n?s/n:0}
-function tAvg(a){var s=0,n=0;a.items.forEach(function(it,i){var k=key(a.id,i);var v=D.t[k]||D.r[k];if(v){s+=v;n++}});return n?s/n:0}
+function avg(a,which){var s=0,n=0;a.items.forEach(function(it,i){var v=(which==='r'?D.r:D.t)[key(a.id,i)];if(v){s+=v/2;n++}});return n?s/n:0}
+function tAvg(a){var s=0,n=0;a.items.forEach(function(it,i){var k=key(a.id,i);var v=D.t[k]||D.r[k];if(v){s+=v/2;n++}});return n?s/n:0}
 function band(x){return x<2.6?{n:'Tending',c:'c1'}:x<3.9?{n:'Growing',c:'c2'}:{n:'Flourishing',c:'c3'}}
-function total(){var s=0,m=0;AREAS.forEach(function(a){a.items.forEach(function(it,i){m+=5;s+=D.r[key(a.id,i)]||0})});return [s,m]}
+function total(){var s=0,m=0;AREAS.forEach(function(a){a.items.forEach(function(it,i){m+=5;s+=(D.r[key(a.id,i)]||0)/2})});return [s,m]}
 function answered(a){return a.items.every(function(it,i){return D.r[key(a.id,i)]})}
-function gapOf(a){var g=0;a.items.forEach(function(it,i){var k=key(a.id,i);g+=Math.max(0,(D.t[k]||D.r[k]||0)-(D.r[k]||0))});return g/a.items.length}
+function gapOf(a){var g=0;a.items.forEach(function(it,i){var k=key(a.id,i);g+=Math.max(0,(D.t[k]||D.r[k]||0)-(D.r[k]||0))/2});return g/a.items.length}
 function ranked(){return AREAS.map(function(a){return {a:a,avg:avg(a,'r'),gap:gapOf(a)}}).sort(function(x,y){return (y.gap-x.gap)||(x.avg-y.avg)})}
 function radar(){
  var cx=180,cy=170,R=105,n=AREAS.length;
@@ -155,14 +156,16 @@ function radar(){
  '<div class="note" style="text-align:center"><b style="color:#6B1414">Solid maroon</b>: '+Y+' &nbsp; <b style="color:#9C6B14">Dashed gold</b>: target for '+N+'</div>';
 }
 function scale(id,which,val){
- var h='<div class="scale'+(which==='t'?' tg':'')+'" role="radiogroup" aria-label="'+(which==='t'?'Target for '+N:'Rating for '+Y)+'">';
- for(var v=1;v<=5;v++){h+='<button type="button" data-id="'+id+'" data-w="'+which+'" data-v="'+v+'" role="radio" aria-checked="'+(val===v)+'" class="'+(val===v?'on':'')+'">'+v+'</button>'}
- return h+'</div>';
+ var isT=which==='t',r=D.r[id]||0,min=isT?(r||1):1,set=isT?!!D.t[id]:!!D.r[id],v=isT?(D.t[id]||r||1):(D.r[id]||1);
+ var dis=isT&&!r;
+ var h='<div class="rng'+(isT?' tg':'')+(set?' set':'')+(dis?' dis':'')+'"><input type="range" min="'+min+'" max="10" step="1" value="'+v+'" data-id="'+id+'" data-w="'+which+'"'+(dis?' disabled':'')+' aria-label="'+(isT?'Target for '+N:'Rating for '+Y)+' out of 10">';
+ h+='<output>'+(set?v:(isT?(dis?'':'same'):'?'))+'</output></div>';
+ return h;
 }
 function vWelcome(){return '<div class="eyebrow">A gentle year-end review</div><h1>My Year Review and Plan</h1>'+
  '<p>This is a time to pause and be honest and kind with yourself. You are the most important person in your own life, and when you are at peace and grounded within, you can do good to those around you.</p>'+
- '<div class="card soft"><h3 style="margin-top:0">How it works</h3><ul class="steps"><li>First, look back with gratitude.</li><li>Then rate <b>'+Y+'</b> on a scale of 1 to 5 across six areas, from the outer world to the inner spirit, and choose a <b>target for '+N+'</b>.</li><li>See your picture, your gentle suggestions, and choose a few small, doable goals.</li></ul>'+
- '<p class="note" style="margin-top:10px"><b>1</b> means not at all, <b>3</b> means somewhat, <b>5</b> means very much. This is not a test and there is no pass or fail. Your answers stay on this device and are not sent anywhere. You can stop and come back at any time.</p></div>'+
+ '<div class="card soft"><h3 style="margin-top:0">How it works</h3><ul class="steps"><li>First, look back with gratitude.</li><li>Then rate <b>'+Y+'</b> on a scale of 1 to 10 with a slider across six areas, from the outer world to the inner spirit, and choose a <b>target for '+N+'</b>.</li><li>See your picture, your gentle suggestions, and choose a few small, doable goals.</li></ul>'+
+ '<p class="note" style="margin-top:10px"><b>1</b> means not at all, <b>5</b> means somewhat, <b>10</b> means very much. Your target can be the same as your rating or higher, never lower. This is not a test and there is no pass or fail. Your answers stay on this device and are not sent anywhere. You can stop and come back at any time.</p></div>'+
  '<div class="card"><p class="note" style="margin:0">Tip: take your time. Sit quietly for a few minutes first. Many people complete this over the Christmas break, one area a day, and return to it in mid-'+N+' to see how they are doing. Your answers are saved automatically on this device, so close the page whenever you wish and come back using the same phone and browser. It opens right where you left off.</p></div>'}
 function vBack(){return '<div class="eyebrow">Looking back</div><h2>Looking back with gratitude</h2><p class="note">Write a few honest lines. Short is fine.</p>'+
  '<label class="f" for="b1">What am I grateful for in '+Y+'? (people, events, lessons)</label><textarea id="b1" data-b="g">'+esc(D.back.g)+'</textarea>'+
@@ -175,10 +178,10 @@ function vArea(i){var a=AREAS[i];
   h+='<div class="q"><div class="qt">'+esc(it.q)+'</div>'+
   '<div class="row"><span class="lab">'+Y+'</span>'+scale(k,'r',D.r[k])+'</div>'+
   '<div class="row"><span class="lab t">Target '+N+'</span>'+scale(k,'t',D.t[k])+'</div>'+
-  (j===0?'<div class="legend"><span>1 Not at all</span><span>3 Somewhat</span><span>5 Very much</span></div>':'')+'</div>'});
+  (j===0?'<div class="legend"><span>1 Not at all</span><span>5 Somewhat</span><span>10 Very much</span></div>':'')+'</div>'});
  h+='</div><p class="note">Choose your own target for '+N+' for each item, whatever feels honest and reachable. If you leave a target blank, it stays the same as your rating.</p>';return h}
 function suggestions(a){
- var rows=[];a.items.forEach(function(it,j){var k=key(a.id,j);var r=D.r[k]||0,t=D.t[k]||r;rows.push({it:it,r:r,gap:t-r})});
+ var rows=[];a.items.forEach(function(it,j){var k=key(a.id,j);var r=(D.r[k]||0)/2,t=(D.t[k]||D.r[k]||0)/2;rows.push({it:it,r:r,gap:t-r})});
  var need=rows.filter(function(x){return x.r&&(x.r<=3||x.gap>=2)}).sort(function(x,y){return (y.gap-x.gap)||(x.r-y.r)}).slice(0,2);
  var strong=rows.filter(function(x){return x.r>=4});
  var h='';
@@ -190,15 +193,15 @@ function areaCards(){
  return AREAS.map(function(a){var r=avg(a,'r'),t=tAvg(a),b=band(r);
   return '<div class="card" style="border-left:7px solid '+COL[a.id][0]+'"><div class="areaH"><h3 style="margin:0;color:'+COL[a.id][0]+'">'+a.name+'</h3><span><b>'+f1(r*2)+'</b> out of 10<span class="chip '+b.c+'">'+b.n+'</span></span></div>'+
   '<div class="meter"><i style="width:'+(r*20)+'%"></i><b style="left:calc('+(t*20)+'% - 1px)"></b></div><div class="note">Target for '+N+': '+f1(t*2)+' out of 10</div>'+suggestions(a)+'</div>'}).join('')}
-function careNote(){var m=AREAS.filter(function(a){return a.id==='mind'})[0];var low=avg(m,'r')>0&&avg(m,'r')<2.3;var hp=D.r['mind.0'];
+function careNote(){var m=AREAS.filter(function(a){return a.id==='mind'})[0];var low=avg(m,'r')>0&&avg(m,'r')<2.3;var hp=(D.r['mind.0']||0)/2;
  if(low||(hp&&hp<=2)){return '<div class="care"><b>A gentle word.</b> If this year was heavy, you are not alone, and asking for support is a sign of strength. Consider talking with someone you trust, your doctor or a counsellor. In New Zealand you can call or text <b>1737</b> at any time, free, to talk with a trained counsellor.</div>'}
  return ''}
 function f1(x){return x.toFixed(1)}
 function sg(x){return (x>0?'+':'')+f1(x)}
 function s10(a,which){return (which==='r'?avg(a,'r'):tAvg(a))*2}
-function all10(which){var s=0,n=0;AREAS.forEach(function(a){a.items.forEach(function(it,i){var k=key(a.id,i);var v=which==='r'?D.r[k]:(D.t[k]||D.r[k]);if(v){s+=v;n++}})});return n?s/n*2:0}
+function all10(which){var s=0,n=0;AREAS.forEach(function(a){a.items.forEach(function(it,i){var k=key(a.id,i);var v=which==='r'?D.r[k]:(D.t[k]||D.r[k]);if(v){s+=v;n++}})});return n?s/n:0}
 function avgGap(){var g=0;AREAS.forEach(function(a){g+=s10(a,'t')-s10(a,'r')});return g/AREAS.length}
-function pts(a,which){var s=0;a.items.forEach(function(it,i){var k=key(a.id,i);s+=(which==='r'?(D.r[k]||0):(D.t[k]||D.r[k]||0))});return s}
+function pts(a,which){var s=0;a.items.forEach(function(it,i){var k=key(a.id,i);s+=(which==='r'?(D.r[k]||0):(D.t[k]||D.r[k]||0))/2});return s}
 function tableCard(full){
  var rows=AREAS.map(function(a){var r=s10(a,'r'),t=s10(a,'t');
   return '<tr><td>'+a.name+'</td><td class="n">'+f1(r)+' <span class="of">/ 10</span></td><td class="n tg">'+f1(t)+' <span class="of">/ 10</span></td><td class="n">'+sg(t-r)+'</td></tr>'}).join('');
@@ -267,9 +270,14 @@ function render(){
  window.scrollTo(0,0);save();bind()}
 function bind(){
  var app=document.getElementById('app');
- app.querySelectorAll('.scale button').forEach(function(b){b.onclick=function(){var id=b.dataset.id,v=+b.dataset.v;
-  if(b.dataset.w==='r'){D.r[id]=v}else{D.t[id]=v;D._tc=D._tc||{};D._tc[id]=1}
-  save();var y=window.scrollY;render();window.scrollTo(0,y)}});
+ app.querySelectorAll('.rng input').forEach(function(el){
+  var id=el.dataset.id,w=el.dataset.w;
+  function live(){var o=el.parentNode.querySelector('output');o.textContent=el.value}
+  function commit(){var v=+el.value;
+   if(w==='r'){D.r[id]=v;if(D.t[id]&&D.t[id]<v)D.t[id]=v}else{if(v<(D.r[id]||1))v=D.r[id]||1;D.t[id]=v}
+   save();var y=window.scrollY;render();window.scrollTo(0,y)}
+  el.oninput=live;el.onchange=commit;el.onpointerup=commit;el.onkeyup=function(e){if(/Arrow|Home|End|Page/.test(e.key))commit()};
+ });
  app.querySelectorAll('[data-b]').forEach(function(e){e.oninput=function(){D.back[e.dataset.b]=e.value;save()}});
  app.querySelectorAll('[data-g]').forEach(function(e){e.oninput=function(){D.goals[e.dataset.g]=e.value;save()}});
  app.querySelectorAll('[data-w2]').forEach(function(e){e.oninput=function(){D.when[e.dataset.w2]=e.value;save()}});
