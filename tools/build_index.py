@@ -16,7 +16,10 @@ for f in sorted(glob.glob(os.path.join(here, "data", "*.json"))):
         print("skipped (no lesson_step_id):", f); continue
     items.append({"code": d["code"], "title": d["title"], "date": d["date"],
                   "series": "Hamilton" if d["code"].startswith("HVM") else "Auckland",
-                  "lessonTitle": lesson_title(d), "lessonStepId": sid})
+                  "lessonTitle": lesson_title(d), "lessonStepId": sid}
+                 | ({"noQuiz": True} if not os.path.isdir(os.path.join(a.repo, d["code"], "quiz")) and d["code"].startswith("SAT") else {})
+                 | ({"tool": {"label": "My Self Review Tool", "url": "https://ramakrishna-vedanta-centre-nz.github.io/satsangs/%s/self-review/" % d["code"]}}
+                    if os.path.isdir(os.path.join(a.repo, d["code"], "self-review")) else {}))
 items.sort(key=lambda x: x["date"], reverse=True)
 out = os.path.join(a.repo, "satsangs.json")
 json.dump({"satsangs": items}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

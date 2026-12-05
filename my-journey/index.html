@@ -95,8 +95,8 @@ function render(){
   const id=st[0],m=sat?meta[id]:null,isQuiz=st[2]==='QUIZ';
   const b=m?best[m.code]:null,studied=done.has(id);
   const qb=adv?advQs(st[1]).map(q=>({code:q.code,label:q.label,b:best[q.code]||null})):(par&&!isQuiz?parQs(st[1],++parN).map(q=>({code:q.code,label:q.label,b:best[q.code]||null})):[]);
-  items.push({qb:qb,sec:sec.title,id:id,title:m?m.title:st[1],code:m&&m.code,date:m&&m.date,series:m&&m.series,studied:studied,isQuiz:isQuiz,b:b,tries:m?(tries[m.code]||0):0,
-   upcoming:!!(m&&m.date>today),st:isQuiz?(studied?'done':'pend'):(m?((studied&&b)?'done':((studied||b)?'prog':'pend')):(studied?'done':'pend'))});
+  items.push({qb:qb,sec:sec.title,id:id,title:m?m.title:st[1],code:m&&m.code,date:m&&m.date,series:m&&m.series,nq:!!(m&&m.noQuiz),tool:m&&m.tool,studied:studied,isQuiz:isQuiz,b:b,tries:m?(tries[m.code]||0):0,
+   upcoming:!!(m&&m.date>today),st:isQuiz?(studied?'done':'pend'):(m?(((studied&&(b||m.noQuiz)))?'done':((studied||b)?'prog':'pend')):(studied?'done':'pend'))});
  }));
  if(adv)c.sections.forEach(sec=>{const mm=/^0?(\d)\s*-/.exec(sec.title||'');if(!mm)return;const code='ADV-M'+mm[1];items.push({mod:true,isQuiz:true,studied:false,sec:sec.title,id:null,title:'Module '+mm[1]+' understanding quiz',qb:[{code:code,label:'Module quiz',b:best[code]||null}],st:best[code]?'done':'pend'})});
  const core=items.filter(i=>!i.mod);
@@ -114,9 +114,10 @@ function render(){
  h+='<div class="prog"><i style="width:'+Math.round(100*nDone/Math.max(1,n))+'%"></i></div>';
  const nxt=core.find(i=>i.st!=='done'&&!i.upcoming);
  h+='<div class="next"><span class="k">MY NEXT STEP</span>';
- if(nxt){h+='<span class="t">'+esc(nxt.title)+'</span><a class="a2" href="'+lessonUrl(c,nxt.id)+'" target="_top">'+(nxt.studied?'Continue':'Open lesson')+'</a>'+(nxt.code&&!nxt.b?'<a class="a1" style="background:#2A4180" href="'+QUIZ+esc(nxt.code)+'" target="_top">Take the quiz</a>':'')}
+ if(nxt){h+='<span class="t">'+esc(nxt.title)+'</span><a class="a2" href="'+lessonUrl(c,nxt.id)+'" target="_top">'+(nxt.studied?'Continue':'Open lesson')+'</a>'+(nxt.code&&!nxt.b&&!nxt.nq?'<a class="a1" style="background:#2A4180" href="'+QUIZ+esc(nxt.code)+'" target="_top">Take the quiz</a>':'')+(nxt.tool?'<a class="a1" style="background:#9C6B14" href="'+esc(nxt.tool.url)+'" target="_blank" rel="noopener">'+esc(nxt.tool.label)+'</a>':'')}
  else h+='<span class="done">I am up to date in this course. Thank you for studying with us.</span>';
  h+='</div>';
+ if(sat)h+='<div class="next" style="background:#F7EBC8;color:#2A2118"><span class="k" style="color:#9C6B14">MY YEAR REVIEW</span><span class="t" style="color:#2A2118">Look back, rate the year, choose my targets and make a small plan. It can be done any time of year, one area a day. Saved on this device.</span><a class="a1" style="background:#9C6B14" href="https://ramakrishna-vedanta-centre-nz.github.io/satsangs/SAT-003/self-review/" target="_blank" rel="noopener">My Self Review Tool</a></div>';
  const secs=[];c.sections.forEach(s=>{const its=items.filter(i=>i.sec===s.title);if(its.length)secs.push([s.title,its])});
  const big=n>40||window.innerWidth<560;
  secs.forEach(sc=>{
@@ -125,10 +126,10 @@ function render(){
   its.forEach(i=>{
    const cls=i.st==='done'?'d':(i.st==='prog'?'p':'');
    let m;
-   if(i.code){m=[i.series,fmt(i.date)].join(' · ')+' · '+(i.studied?'<b class="ok">✓ Completed</b>':'<b class="no">Not started</b>')+' · Quiz: '+(i.b?'<b class="ok">'+i.b.percent+'%</b><span class="q"><i style="width:'+Math.max(4,i.b.percent)+'%;background:'+colour(i.b.percent)+'"></i></span>':'<b class="no">to do</b>')}
+   if(i.code){m=[i.series,fmt(i.date)].join(' · ')+' · '+(i.studied?'<b class="ok">✓ Completed</b>':'<b class="no">Not started</b>')+(i.nq?'':' · Quiz: ')+(i.nq?'':(i.b?'<b class="ok">'+i.b.percent+'%</b><span class="q"><i style="width:'+Math.max(4,i.b.percent)+'%;background:'+colour(i.b.percent)+'"></i></span>':'<b class="no">to do</b>'))}
    else if(i.qb&&i.qb.length){const ql=i.qb.map(x=>'<a class="ql" href="'+advUrl(x.code)+'" target="_top">'+x.label+'</a>: '+(x.b?'<b class="ok">'+x.b.percent+'%</b>':'<b class="no">to do</b>'));m=(i.mod?'':(i.studied?'<b class="ok">✓ Completed</b>':'<b class="no">Not started</b>')+' · ')+ql.join(' · ')}
    else m=(i.isQuiz?'Quiz · ':'')+(i.studied?'<b class="ok">✓ Completed</b>':'<b class="no">Not started</b>');
-   h+='<div class="item '+cls+'"><span class="mk">'+(i.st==='done'?'✓':(i.st==='prog'?'…':''))+'</span><div class="tx"><p class="t">'+esc(i.title)+'</p><p class="m">'+m+'</p></div><div class="acts">'+(i.mod?'':'<a class="a1" href="'+lessonUrl(c,i.id)+'" target="_top">Lesson</a>')+(i.code?'<a class="a2" href="'+QUIZ+esc(i.code)+'" target="_top">'+(i.b?'Retake':'Quiz')+'</a>':(i.qb&&i.qb.length?'<a class="a2" href="'+advUrl((i.qb.find(x=>!x.b)||i.qb[0]).code)+'" target="_top">'+(i.qb.every(x=>x.b)?'Retake':'Quiz')+'</a>':''))+'</div></div>';
+   h+='<div class="item '+cls+'"><span class="mk">'+(i.st==='done'?'✓':(i.st==='prog'?'…':''))+'</span><div class="tx"><p class="t">'+esc(i.title)+'</p><p class="m">'+m+'</p></div><div class="acts">'+(i.mod?'':'<a class="a1" href="'+lessonUrl(c,i.id)+'" target="_top">Lesson</a>')+(i.tool?'<a class="a2" href="'+esc(i.tool.url)+'" target="_blank" rel="noopener">'+esc(i.tool.label)+'</a>':'')+(i.code&&!i.nq?'<a class="a2" href="'+QUIZ+esc(i.code)+'" target="_top">'+(i.b?'Retake':'Quiz')+'</a>':(i.qb&&i.qb.length?'<a class="a2" href="'+advUrl((i.qb.find(x=>!x.b)||i.qb[0]).code)+'" target="_top">'+(i.qb.every(x=>x.b)?'Retake':'Quiz')+'</a>':''))+'</div></div>';
   });
   h+='</div></details>';
  });

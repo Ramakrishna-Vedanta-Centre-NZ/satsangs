@@ -14,7 +14,12 @@
    "date": "2026-12-06",
    "series": "Auckland",
    "lessonTitle": "003 - A Year of Growth (06 DEC 26)",
-   "lessonStepId": "a3619ff9-ee41-4493-88f1-422ae644bb29"
+   "lessonStepId": "a3619ff9-ee41-4493-88f1-422ae644bb29",
+   "noQuiz": true,
+   "tool": {
+    "label": "My Self Review Tool",
+    "url": "https://ramakrishna-vedanta-centre-nz.github.io/satsangs/SAT-003/self-review/"
+   }
   },
   {
    "code": "SAT-002",
