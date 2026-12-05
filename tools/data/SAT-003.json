@@ -455,10 +455,17 @@
    "t": "Meditation, song, arati and prasad",
    "on": [
     "Close with a guided meditation: let what we have seen of the year settle into stillness, and carry one step, one word and one sankalpa into 2027.",
-    "Then the song Ramakrishna Sharanam. The words are from the Vedanta NZ Prayer Book (no. 12, page 57), in the book's Roman spelling. A plain rendering: I take refuge in Sri Ramakrishna; only grace; I have come to Your refuge; salutations to the Guru. This rendering is ours, as the book gives no translation.",
+    "Then the song Ramakrishna Sharanam. The words are the Sanskrit forms kept in the Centre's master copy of the Prayer Book (no. 12, page 57), not the Bengali pronunciation spelling printed in the book (for example kevalaṃ for 'kebalam', kṛpā for 'kripa', śaraṇaṃ for 'saranam'). A plain rendering: I take refuge in Sri Ramakrishna; only grace; I have come to Your refuge; salutations to the Guru. This rendering is ours, as the book gives no translation.",
     "Then arati and prasad. Remind everyone where the self-review tool lives: vedanta.nz, in My Journey and in the Satsang Study lesson for this satsang."
    ],
-   "vs": [],
+   "vs": [
+    {
+     "ref": "Rāmakṛṣṇa Śaraṇam, Prayer Book no. 12, page 57",
+     "dev": "रामकृष्णशरणं रामकृष्णशरणं रामकृष्णशरणं शरण्ये ॥\n(प्रभो) कृपा हि केवलं कृपा हि केवलं कृपा हि केवलं शरण्ये ॥\nशरणागतोऽहं शरणागतोऽहं शरणागतोऽहं शरण्ये ॥\nनमो श्रीगुरवे नमो श्रीगुरवे नमो श्रीगुरवे नमो नमः ॥\nरामकृष्ण रामकृष्ण जय जय रामकृष्ण ।\nजय मा जय मा जय मा जय मा जय मा जय जय मा ॥",
+     "iast": "rāmakṛṣṇa-śaraṇaṃ rāmakṛṣṇa-śaraṇaṃ rāmakṛṣṇa-śaraṇaṃ śaraṇye ||\n(prabho) kṛpā hi kevalaṃ kṛpā hi kevalaṃ kṛpā hi kevalaṃ śaraṇye ||\nśaraṇāgato’haṃ śaraṇāgato’haṃ śaraṇāgato’haṃ śaraṇye ||\nnamo śrī-gurave namo śrī-gurave namo śrī-gurave namo namaḥ ||\nrāmakṛṣṇa rāmakṛṣṇa jaya jaya rāmakṛṣṇa |\njaya mā jaya mā jaya mā jaya mā jaya mā jaya jaya mā ||",
+     "en": "Plain rendering: I take refuge in Sri Ramakrishna; only grace; I have come to Your refuge; salutations to the Guru. Victory to Ramakrishna, victory to the Mother."
+    }
+   ],
    "gl": [
     [
      "sharanam",
