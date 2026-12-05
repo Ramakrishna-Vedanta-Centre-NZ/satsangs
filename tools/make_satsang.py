@@ -111,7 +111,7 @@ def build_deck(d):
                           'href="%s" target="_blank" rel="noopener">%s' % (tool["url"], tool["label"][:1].upper() + tool["label"][1:]))
         out = out.replace("Download the Study Companion (PDF)", d["handout_label"])
         out = out.replace('<a class="gold" href="https://www.vedanta.nz/quiz?q=%s" target="_blank" rel="noopener">Quiz</a><a href="answers/">Answers</a>' % d["code"],
-                          '<a class="gold" href="%s" target="_blank" rel="noopener">My review tool</a>' % tool["url"])
+                          '<a class="gold" href="%s" target="_blank" rel="noopener">My Self Review Tool</a>' % tool["url"])
     return out
 
 def li(items, tag):
