@@ -10,8 +10,8 @@
  "qtitle": "A Year of Growth: Looking Back, Looking Forward",
  "date": "2026-12-06",
  "when_where": "Sunday 6 December 2026, 11:00 am to 1:00 pm, Ramakrishna Vedanta Centre, New Lynn. Swami Tadananda, Ramakrishna Vedanta Centre NZ.",
- "handout_url": "https://ramakrishna-vedanta-centre-nz.github.io/satsangs/SAT-003/SAT-003-My-Year-of-Growth-Handbook.pdf",
- "handout_label": "Download the handbook: My Year of Growth (PDF)",
+ "handout_url": "https://ramakrishna-vedanta-centre-nz.github.io/satsangs/SAT-003/SAT-003-Handbook-Looking-Back-Looking-Forward.pdf",
+ "handout_label": "Download the handbook: Looking Back, Looking Forward (PDF)",
  "recording_url": null,
  "handout_desc": "The handbook is a printable workbook for reviewing 2026 and planning 2027, with a seven-day guide for the Christmas break and three check-ins through the year.",
  "tool": {
@@ -33,7 +33,7 @@
    "Holistic wellbeing"
   ],
   "cover_url": "",
-  "slides_download": "https://ramakrishna-vedanta-centre-nz.github.io/satsangs/SAT-003/SAT-003-My-Year-of-Growth-Handbook.pdf",
+  "slides_download": "https://ramakrishna-vedanta-centre-nz.github.io/satsangs/SAT-003/SAT-003-Handbook-Looking-Back-Looking-Forward.pdf",
   "event_link": "",
   "summary": "The last satsang of 2026 is a gentle year-end pause. We look back with gratitude, then look honestly and kindly at six areas of life: outer life, and the five koshas of body, energy and habits, mind and emotions, values and wisdom, and inner joy and spiritual life. With words from the Bhagavad Gita, Sri Ramakrishna, Holy Mother, Swami Vivekananda and Swami Ranganathananda, we ask what life is for, rate 2026, set a target for 2027, and make a small, doable plan. The take-home is an interactive self-review tool and a printable handbook for the Christmas break.",
   "reflection_questions": [
@@ -208,6 +208,8 @@
    "n": 10,
    "t": "Outer life: daily living",
    "on": [
+    "Sri Ramakrishna's words on the householder, from The Gospel of Sri Ramakrishna, Wednesday 25 June 1884, in the section Advice to householders: A devotee who can call on God while living a householder's life is a hero indeed. God thinks: He who has renounced the world for My sake will surely pray to Me. He must serve Me. Is there anything very remarkable about it? People will cry shame on him if he fails to do so. But he is blessed indeed who prays to Me in the midst of his worldly duties. He is trying to find Me, overcoming a great obstacle, pushing away, as it were, a huge block of stone weighing a ton. Such a man is a real hero.",
+    "Take this to heart: the householder who remembers God in the midst of duties is dear to God. Outer life is not a lesser path; it is the very place where this effort is made, and made heroically.",
     "Outer life is the first area: work or daily responsibilities, money, family and close relationships, and contribution to others.",
     "In our spiritual tradition, the outer world is not a distraction from spiritual life; it is the field where it is tested. An example: a person may meditate every morning and still speak harshly to colleagues. The review asks about both.",
     "Four items, each rated 1 to 5 for 2026 and given a target for 2027. Silent reflection: which relationship deserves more of my time in 2027?"
@@ -221,8 +223,8 @@
    "n": 11,
    "t": "The body: the instrument for everything else",
    "on": [
-    "Gita 6.17: Yoga becomes a destroyer of sorrow of one whose eating and movements are regulated, whose effort in work is moderate and whose sleep and wakefulness are moderate.",
-    "The Gita's advice is moderation in four things: food, movement, work and sleep. Not extremes. The body is the instrument through which every other practice happens.",
+    "Sri Ramakrishna, The Gospel of Sri Ramakrishna, Sunday 2 March 1884: Why then do I take care of the body? It is to enjoy God, to sing His name and glories, and to go about visiting His jnanis and bhaktas.",
+    "The Master gave this as the reason to look after the body: not vanity, not fear, but so that it can serve as the instrument for love of God, for singing His name and for the company of the wise and the devout. The body is the instrument through which every other practice happens.",
     "Four items: nourishing food, regular movement, sleep, and looking after health. The tool's suggestions are small, such as adding a vegetable to dinner or a fixed bedtime. This is self-reflection, not medical advice."
    ],
    "vs": [],
@@ -234,19 +236,16 @@
    "n": 12,
    "t": "Energy and habits: a steady rhythm",
    "on": [
-    "Gita 6.35, abridged on the slide: the mind is restless and difficult to restrain, but it is brought under control by abhyasa, steady practice, and vairagya, dispassion.",
-    "Habits are practice in disguise. Whatever we repeat each day becomes our abhyasa, whether we plan it or not. The review asks which repetitions are serving us.",
+    "Swami Vivekananda, Raja-Yoga, in The Complete Works of Swami Vivekananda, Volume 1: The only remedy for bad habits is counter habits; all the bad habits that have left their impressions are to be controlled by good habits. Go on doing good, thinking holy thoughts continuously; that is the only way to suppress base impressions.",
+    "In the same passage he gives great comfort: everything that we are is the result of habit, and if it is only habit, we can make and unmake it at any time. The review asks which repetitions are serving us and which are not.",
+    "Source note: the chapter of Raja-Yoga is still to be added.",
     "Prana is the vital energy that moves with breath and rhythm. Four items: a daily rhythm, energy through the day, conscious breathing, and managing screens and busyness."
    ],
    "vs": [],
    "gl": [
     [
-     "abhyasa",
-     "steady practice; repetition with attention"
-    ],
-    [
-     "vairagya",
-     "dispassion; not being pulled by every desire"
+     "samskara",
+     "an impression left on the mind by every thought and action"
     ],
     [
      "prana",
@@ -287,7 +286,8 @@
    "t": "Inner joy and spiritual life",
    "on": [
     "The sixth area, inner joy and spiritual life: meditation, japa or prayer, study, growth in divine qualities, and a sense of meaning and closeness to the Divine.",
-    "Gita 16.3 names some of the divine qualities: vigour, forgiveness, fortitude, purity, freedom from malice, absence of haughtiness. The verse is from the Centre's Gita Study as used on the earlier Diwali satsang; the full verses 16.1 to 3 were studied there.",
+    "Swami Vivekananda, Raja-Yoga, Complete Works Volume 1: Each soul is potentially divine. The goal is to manifest this Divinity within, by controlling nature, external and internal. Do this either by work or worship or psychic control or philosophy, by one or more or all of these, and be free. This is the whole of religion. (The punctuation between the four paths is adjusted for reading; the words are his.) Source note: the chapter is still to be added.",
+    "Notice the order: first the promise, that every soul is potentially divine; then the goal, to manifest that Divinity; then the paths, work, worship, psychic control or philosophy. Meditation, japa and study are the everyday form of these paths.",
     "Practice is measured by character, not by mood. The tool's last item asks about meaning and closeness to the Divine, and its suggestion is to ask each morning: how can I serve and be useful today?"
    ],
    "vs": [],
@@ -302,7 +302,7 @@
     ],
     [
      "daivi sampat",
-     "the divine qualities, listed in Gita 16.1 to 3"
+     "the divine qualities, such as kindness and compassion"
     ]
    ],
    "base": [],
@@ -312,10 +312,11 @@
    "n": 16,
    "t": "Why are we here?",
    "on": [
-    "Sri Ramakrishna on the meaning and purpose of life, from The Gospel of Sri Ramakrishna. In the conversation of 24 August 1882: The goal of life is not the earning of money, but the service of God. Money is not harmful if it is devoted to the service of God.",
-    "In the conversation of 18 August 1883: Our only duty is to seek the Master of the garden and speak to Him. The only purpose of life is to realize God.",
-    "Source note: the dates are those of the conversations as printed in the Gospel; the chapter numbers are still to be added.",
-    "Every area we have looked at serves this purpose: a healthy body, steady energy, a clear mind and good values are the tools. Keep the purpose in view and the plan for 2027 stays honest."
+    "Sri Ramakrishna on the meaning and purpose of life, from The Gospel of Sri Ramakrishna. In December 1882 he said: I have come to the garden to eat mangoes. What is the use of my calculating the number of trees, branches, and leaves? I only eat the mangoes; I don't need to know the number of trees and leaves.",
+    "On 18 August 1883: Our only duty is to seek the Master of the garden and speak to Him. The only purpose of life is to realize God.",
+    "On 24 December 1883: You will get peace of mind only when you have seen God. In the same Gospel, on 1 January 1883, he said of those who draw near to God: The nearer you come to God, the more you feel peace. Peace, peace, peace, supreme peace!",
+    "In plain words: the goal of life is to realize God, the Self within, and the fruit is lasting peace. Everything we have reviewed, body, energy, mind, values and daily life, is for the garden's sake: the mangoes are the point, and the counting of leaves is not.",
+    "Source note: the dates are those of the conversations as printed in the Gospel; the chapter numbers are still to be added."
    ],
    "vs": [],
    "gl": [],
