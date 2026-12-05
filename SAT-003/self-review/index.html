@@ -31,7 +31,7 @@ p{margin-bottom:10px}
 .row{display:flex;align-items:center;gap:8px;margin:6px 0}
 .lab{width:74px;font-size:var(--fs-small);font-weight:700;color:var(--mute);flex:none}
 .lab.t{color:var(--ac)}
-.rng{display:flex;align-items:center;gap:10px;flex:1}.rng input{flex:1;height:44px;accent-color:var(--ac);background:transparent;margin:0}.rng output{width:44px;text-align:center;font:800 var(--fs-btn) 'Noto Sans',sans-serif;color:var(--mute);border:1.5px solid var(--line);border-radius:10px;padding:9px 0;background:#fff}.rng.set output{background:var(--ac);border-color:var(--ac);color:#fff}.rng.tg.set output{background:var(--acl);color:var(--ac);border-color:var(--ac)}.rng:not(.set) input{opacity:.55}.rng.dis{opacity:.45}
+.rng{display:flex;align-items:center;gap:10px;flex:1}.rng .rw{position:relative;flex:1;display:flex;align-items:center}.rng .rw input{width:100%}.rng .mk{position:absolute;top:50%;width:4px;height:22px;margin-top:-11px;margin-left:-2px;border-radius:2px;background:var(--ac);opacity:.6;pointer-events:none}.rng input{flex:1;min-width:0;height:44px;accent-color:var(--ac);background:transparent;margin:0}.rng output{width:44px;text-align:center;font:800 var(--fs-btn) 'Noto Sans',sans-serif;color:var(--mute);border:1.5px solid var(--line);border-radius:10px;padding:9px 0;background:#fff}.rng.set output{background:var(--ac);border-color:var(--ac);color:#fff}.rng.tg.set output{background:var(--acl);color:var(--ac);border-color:var(--ac)}.rng:not(.set) input{opacity:.55}.rng.dis{opacity:.45}
 .scale{display:flex;gap:6px;flex:1}
 .scale button{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:600 var(--fs-btn) 'Noto Sans',sans-serif;color:var(--ink);cursor:pointer}
 .scale button.on{background:var(--ac);border-color:var(--ac);color:#fff}
@@ -159,7 +159,7 @@ function radar(){
 function scale(id,which,val){
  var isT=which==='t',r=D.r[id]||0,min=1,set=isT?!!D.t[id]:!!D.r[id],v=isT?(D.t[id]||r||1):(D.r[id]||1);
  var dis=isT&&!r;
- var h='<div class="rng'+(isT?' tg':'')+(set?' set':'')+(dis?' dis':'')+'"><input type="range" min="'+min+'" max="10" step="1" value="'+v+'" data-id="'+id+'" data-w="'+which+'"'+(dis?' disabled':'')+' aria-label="'+(isT?'Target for '+N:'Rating for '+Y)+' out of 10">';
+ var h='<div class="rng'+(isT?' tg':'')+(set?' set':'')+(dis?' dis':'')+'"><span class="rw"><input type="range" min="'+min+'" max="10" step="1" value="'+v+'" data-id="'+id+'" data-w="'+which+'"'+(dis?' disabled':'')+' aria-label="'+(isT?'Target for '+N:'Rating for '+Y)+' out of 10">'+(isT&&r?'<i class="mk" style="left:calc('+((r-1)/9)+' * (100% - 28px) + 14px)" title="Your '+Y+' rating"></i>':'')+'</span>';
  h+='<output>'+(set?v:(isT?(dis?'':'same'):'?'))+'</output></div>';
  return h;
 }
@@ -180,7 +180,7 @@ function vArea(i){var a=AREAS[i];
   '<div class="row"><span class="lab">'+Y+'</span>'+scale(k,'r',D.r[k])+'</div>'+
   '<div class="row"><span class="lab t">Target '+N+'</span>'+scale(k,'t',D.t[k])+'</div>'+
   (j===0?'<div class="legend"><span>1 Not at all</span><span>5 Somewhat</span><span>10 Very much</span></div>':'')+'</div>'});
- h+='</div><p class="note">Choose your own target for '+N+' for each item, whatever feels honest and reachable. If you leave a target blank, it stays the same as your rating.</p>';return h}
+ h+='</div><p class="note">Choose your own target for '+N+' for each item, whatever feels honest and reachable. The small mark on the target line shows your '+Y+' rating, and your target can be at that mark or to its right. If you leave a target blank, it stays the same as your rating.</p>';return h}
 function suggestions(a){
  var rows=[];a.items.forEach(function(it,j){var k=key(a.id,j);var r=(D.r[k]||0)/2,t=Math.max(D.t[k]||0,D.r[k]||0)/2;rows.push({it:it,r:r,gap:t-r})});
  var need=rows.filter(function(x){return x.r&&(x.r<=3||x.gap>=2)}).sort(function(x,y){return (y.gap-x.gap)||(x.r-y.r)}).slice(0,2);
@@ -274,7 +274,7 @@ function bind(){
  app.querySelectorAll('.rng input').forEach(function(el){
   var id=el.dataset.id,w=el.dataset.w;
   function clamp(){if(w==='t'){var rr=D.r[id]||1;if(+el.value<rr)el.value=rr}}
-  function live(){clamp();var o=el.parentNode.querySelector('output');o.textContent=el.value}
+  function live(){clamp();var o=el.closest('.rng').querySelector('output');o.textContent=el.value}
   function commit(){clamp();var v=+el.value;
    if(w==='r'){D.r[id]=v;if(D.t[id]&&D.t[id]<v)D.t[id]=v}else{if(v<(D.r[id]||1))v=D.r[id]||1;D.t[id]=v}
    save();var y=window.scrollY;render();window.scrollTo(0,y)}
