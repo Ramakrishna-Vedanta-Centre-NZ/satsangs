@@ -7,7 +7,7 @@
 <meta property="og:description" content="Look back with honesty and kindness, then plan small, doable steps for the year ahead. Private to your own device.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..700;1,400..700&family=Noto+Sans:wght@400..700&display=swap">
 <style>
-:root{--maroon:#6B1414;--gold:#9C6B14;--goldl:#E7C873;--cream:#FBF6EC;--card:#FFFFFF;--ink:#2A2118;--mute:#5E5446;--line:#E6DAC3;--ok:#2F5A2E;
+:root{--ac:#6B1414;--acl:#F3E1E1;--maroon:#6B1414;--gold:#9C6B14;--goldl:#E7C873;--cream:#FBF6EC;--card:#FFFFFF;--ink:#2A2118;--mute:#5E5446;--line:#E6DAC3;--ok:#2F5A2E;
 --fs-micro:11px;--fs-small:12.5px;--fs-text:13.5px;--fs-btn:14px;--fs-body:15px;--fs-heading:21px;--fs-title:clamp(22px,5.5vw,28px);--fs-field:16px}
 *{box-sizing:border-box;margin:0}
 html,body{background:var(--cream);color:var(--ink);font-family:'Noto Sans',Arial,sans-serif;font-size:var(--fs-body);line-height:1.75}
@@ -15,11 +15,11 @@ html,body{background:var(--cream);color:var(--ink);font-family:'Noto Sans',Arial
 .top img{width:26px;height:32px;object-fit:contain}
 .top b{font:600 15px 'Noto Serif',serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .sv{font-size:var(--fs-small);color:var(--goldl)}
-.prog{height:5px;background:#E9DCC0}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.prog{height:5px;background:#E9DCC0}.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
 main{max-width:760px;margin:0 auto;padding:18px 16px 110px}
-.eyebrow{font:700 var(--fs-micro) 'Noto Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.eyebrow{font:700 var(--fs-micro) 'Noto Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--ac)}
 h1{font:700 var(--fs-title)/1.2 'Noto Serif',serif;color:var(--maroon);margin:6px 0 10px}
-h2{font:700 var(--fs-heading)/1.3 'Noto Serif',serif;color:var(--maroon);margin:4px 0 8px}
+h2{font:700 var(--fs-heading)/1.3 'Noto Serif',serif;color:var(--ac);margin:4px 0 8px}
 h3{font:700 16px/1.4 'Noto Serif',serif;color:var(--maroon);margin:14px 0 6px}
 p{margin-bottom:10px}
 .note{font-size:var(--fs-text);line-height:1.7;color:var(--mute)}
@@ -30,11 +30,11 @@ p{margin-bottom:10px}
 .qt{font:600 var(--fs-body)/1.5 'Noto Serif',serif;margin-bottom:8px}
 .row{display:flex;align-items:center;gap:8px;margin:6px 0}
 .lab{width:74px;font-size:var(--fs-small);font-weight:700;color:var(--mute);flex:none}
-.lab.t{color:var(--gold)}
+.lab.t{color:var(--ac)}
 .scale{display:flex;gap:6px;flex:1}
 .scale button{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:600 var(--fs-btn) 'Noto Sans',sans-serif;color:var(--ink);cursor:pointer}
-.scale button.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
-.scale.tg button.on{background:var(--gold);border-color:var(--gold)}
+.scale button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.scale.tg button.on{background:var(--acl);border-color:var(--ac);color:var(--ac);font-weight:800}
 .legend{display:flex;justify-content:space-between;font-size:var(--fs-micro);color:var(--mute);margin:2px 0 0 82px}
 textarea,input[type=text],input[type=date]{width:100%;font:400 var(--fs-field)/1.5 'Noto Sans',sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
 textarea{min-height:84px;resize:vertical}
@@ -130,6 +130,7 @@ try{var sv=localStorage.getItem(KEY);if(sv){D=Object.assign(D,JSON.parse(sv))}}c
 var RET=false;try{RET=!!(sv&&(D.step>0||Object.keys(D.r).length>0))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D));document.getElementById('sv').textContent='Saved on this device'}catch(e){document.getElementById('sv').textContent='Not saved (private mode)'}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var COL={back:['#9C6B14','#F7EBC8'],outer:['#A33A5B','#F8E4EA'],body:['#2E6B4F','#E3F0E8'],energy:['#2E6B4F','#E3F0E8'],mind:['#2F5D8A','#E4EDF6'],wisdom:['#5B3F8C','#ECE6F5'],spirit:['#C2571A','#FBE9DC'],end:['#6B1414','#F3E1E1']};
 var STEPS=2+AREAS.length+2; // welcome, back, areas, results, plan
 function key(a,i){return a+'.'+i}
 function avg(a,which){var s=0,n=0;a.items.forEach(function(it,i){var v=(which==='r'?D.r:D.t)[key(a.id,i)];if(v){s+=v;n++}});return n?s/n:0}
@@ -169,13 +170,13 @@ function vBack(){return '<div class="eyebrow">Looking back</div><h2>Looking back
  '<label class="f" for="b3">What was hard this year, and what did it teach me?</label><textarea id="b3" data-b="hard">'+esc(D.back.hard)+'</textarea>'+
  '<label class="f" for="b4">What am I ready to let go of?</label><textarea id="b4" data-b="letgo">'+esc(D.back.letgo)+'</textarea>'}
 function vArea(i){var a=AREAS[i];
- var h='<div class="eyebrow">Area '+(i+1)+' of '+AREAS.length+'</div><div class="areaH"><h2>'+a.name+'</h2></div><div class="sk">'+a.sk+'</div><p class="note" style="margin-top:6px">'+a.intro+'</p><div class="card">';
+ var h='<div class="eyebrow">Area '+(i+1)+' of '+AREAS.length+'</div><div class="areaH"><h2>'+a.name+'</h2></div><div class="sk">'+a.sk+'</div><p class="note" style="margin-top:6px">'+a.intro+'</p><div class="card" style="border-top:6px solid var(--ac)">';
  a.items.forEach(function(it,j){var k=key(a.id,j);
   h+='<div class="q"><div class="qt">'+esc(it.q)+'</div>'+
   '<div class="row"><span class="lab">'+Y+'</span>'+scale(k,'r',D.r[k])+'</div>'+
   '<div class="row"><span class="lab t">Target '+N+'</span>'+scale(k,'t',D.t[k])+'</div>'+
   (j===0?'<div class="legend"><span>1 Not at all</span><span>3 Somewhat</span><span>5 Very much</span></div>':'')+'</div>'});
- h+='</div><p class="note">Your target is set one step above your rating to begin with. Change it to what feels honest and reachable.</p>';return h}
+ h+='</div><p class="note">Choose your own target for '+N+' for each item, whatever feels honest and reachable. If you leave a target blank, it stays the same as your rating.</p>';return h}
 function suggestions(a){
  var rows=[];a.items.forEach(function(it,j){var k=key(a.id,j);var r=D.r[k]||0,t=D.t[k]||r;rows.push({it:it,r:r,gap:t-r})});
  var need=rows.filter(function(x){return x.r&&(x.r<=3||x.gap>=2)}).sort(function(x,y){return (y.gap-x.gap)||(x.r-y.r)}).slice(0,2);
@@ -187,7 +188,7 @@ function suggestions(a){
  return h}
 function areaCards(){
  return AREAS.map(function(a){var r=avg(a,'r'),t=tAvg(a),b=band(r);
-  return '<div class="card"><div class="areaH"><h3 style="margin:0">'+a.name+'</h3><span><b>'+f1(r*2)+'</b> out of 10<span class="chip '+b.c+'">'+b.n+'</span></span></div>'+
+  return '<div class="card" style="border-left:7px solid '+COL[a.id][0]+'"><div class="areaH"><h3 style="margin:0;color:'+COL[a.id][0]+'">'+a.name+'</h3><span><b>'+f1(r*2)+'</b> out of 10<span class="chip '+b.c+'">'+b.n+'</span></span></div>'+
   '<div class="meter"><i style="width:'+(r*20)+'%"></i><b style="left:calc('+(t*20)+'% - 1px)"></b></div><div class="note">Target for '+N+': '+f1(t*2)+' out of 10</div>'+suggestions(a)+'</div>'}).join('')}
 function careNote(){var m=AREAS.filter(function(a){return a.id==='mind'})[0];var low=avg(m,'r')>0&&avg(m,'r')<2.3;var hp=D.r['mind.0'];
  if(low||(hp&&hp<=2)){return '<div class="care"><b>A gentle word.</b> If this year was heavy, you are not alone, and asking for support is a sign of strength. Consider talking with someone you trust, your doctor or a counsellor. In New Zealand you can call or text <b>1737</b> at any time, free, to talk with a trained counsellor.</div>'}
@@ -252,6 +253,7 @@ function render(){
   h='<div class="card soft" id="wb"><b>Welcome back.</b> Your answers are saved on this device, so you can pause and return any day. '+(_n?'You have rated '+_n+' of '+_t+' items so far. ':'')+'<button class="btn alt" id="wbx" type="button" style="margin-top:8px">Got it</button></div>'+h}
  if(s>=1&&s<STEPS-1)h+='<div style="text-align:center;margin:22px 0 8px"><button class="btn alt" id="sfl" type="button">Save and finish later</button><p class="note" style="margin-top:6px">Saved automatically as you go. Return any day on this phone.</p></div>';
  if(s===0&&D.max>0)h='<div class="card soft"><b>Welcome back.</b> Your answers are saved on this device.<br><button class="btn" id="cont" type="button" style="margin-top:8px">Continue where I left off</button></div>'+h;
+ var _k=s===1?'back':(s>=2&&s<2+AREAS.length?AREAS[s-2].id:'end');document.body.style.setProperty('--ac',COL[_k][0]);document.body.style.setProperty('--acl',COL[_k][1]);
  document.getElementById('app').innerHTML=h;
  var _c=document.getElementById('cont');if(_c)_c.onclick=function(){D.step=D.max;render()};
  var showSaved=function(){save();var m=document.createElement('div');m.id='svm';m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50';m.innerHTML='<div class="card" style="max-width:420px;background:#fff;margin:0"><h3 style="margin-top:0">Saved</h3><p>Your review is saved on this device. You can close this page now. To return, open the same link or scan the QR code again on this phone. It opens right where you left off.</p><button class="btn" id="svc" type="button">Keep going</button> <button class="btn alt" id="svl" type="button">Copy the link</button></div>';document.body.appendChild(m);document.getElementById('svc').onclick=function(){m.remove()};document.getElementById('svl').onclick=function(){var u=location.href.split('?')[0];try{navigator.clipboard.writeText(u);this.textContent='Link copied'}catch(e){this.textContent=u}}};
@@ -266,7 +268,7 @@ function render(){
 function bind(){
  var app=document.getElementById('app');
  app.querySelectorAll('.scale button').forEach(function(b){b.onclick=function(){var id=b.dataset.id,v=+b.dataset.v;
-  if(b.dataset.w==='r'){D.r[id]=v;if(!D.t[id]||D.t[id]<v||!D._tc||!D._tc[id]){D.t[id]=Math.min(5,v+1)}}else{D.t[id]=v;D._tc=D._tc||{};D._tc[id]=1}
+  if(b.dataset.w==='r'){D.r[id]=v}else{D.t[id]=v;D._tc=D._tc||{};D._tc[id]=1}
   save();var y=window.scrollY;render();window.scrollTo(0,y)}});
  app.querySelectorAll('[data-b]').forEach(function(e){e.oninput=function(){D.back[e.dataset.b]=e.value;save()}});
  app.querySelectorAll('[data-g]').forEach(function(e){e.oninput=function(){D.goals[e.dataset.g]=e.value;save()}});
