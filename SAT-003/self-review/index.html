@@ -246,11 +246,15 @@ function report(){
  '<p><b>My word for '+N+':</b> '+esc(D.word)+'</p><p><b>My sankalpa:</b> '+esc(D.sankalpa)+'</p><p><b>Support:</b> '+esc(D.support)+'</p><p><b>Review date:</b> '+esc(D.review)+'</p>';
  return h}
 function render(){
- var s=D.step,h;
+ var s=D.step,h;D.max=Math.max(D.max||0,D.step);
  if(s===0)h=vWelcome();else if(s===1)h=vBack();else if(s<2+AREAS.length)h=vArea(s-2);else if(s===2+AREAS.length)h=vResults();else h=vPlan();
  if(RET&&D.step>0&&D.step<STEPS-1){var _n=0,_t=0;AREAS.forEach(function(a){a.items.forEach(function(it,i){_t++;if(D.r[key(a.id,i)])_n++})});
   h='<div class="card soft" id="wb"><b>Welcome back.</b> Your answers are saved on this device, so you can pause and return any day. You have rated '+_n+' of '+_t+' items so far. <button class="btn alt" id="wbx" type="button" style="margin-top:8px">Got it</button></div>'+h}
+ if(s>=1&&s<STEPS-1)h+='<div style="text-align:center;margin:22px 0 8px"><button class="btn alt" id="sfl" type="button">Save and finish later</button><p class="note" style="margin-top:6px">Saved automatically as you go. Return any day on this phone.</p></div>';
+ if(s===0&&D.max>0)h='<div class="card soft"><b>Welcome back.</b> Your answers are saved on this device.<br><button class="btn" id="cont" type="button" style="margin-top:8px">Continue where I left off</button></div>'+h;
  document.getElementById('app').innerHTML=h;
+ var _c=document.getElementById('cont');if(_c)_c.onclick=function(){D.step=D.max;render()};
+ var _s=document.getElementById('sfl');if(_s)_s.onclick=function(){save();var m=document.createElement('div');m.id='svm';m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50';m.innerHTML='<div class="card" style="max-width:420px;background:#fff;margin:0"><h3 style="margin-top:0">Saved</h3><p>Your review is saved on this device. You can close this page now. To return, open the same link or scan the QR code again on this phone. It opens right where you left off.</p><button class="btn" id="svc" type="button">Keep going</button> <button class="btn alt" id="svl" type="button">Copy the link</button></div>';document.body.appendChild(m);document.getElementById('svc').onclick=function(){m.remove()};document.getElementById('svl').onclick=function(){var u=location.href.split('?')[0];try{navigator.clipboard.writeText(u);this.textContent='Link copied'}catch(e){this.textContent=u}}};
  var _x=document.getElementById('wbx');if(_x)_x.onclick=function(){RET=false;render()};
  document.getElementById('pg').style.width=(s/(STEPS-1)*100)+'%';
  document.getElementById('bk').style.visibility=s?'visible':'hidden';
