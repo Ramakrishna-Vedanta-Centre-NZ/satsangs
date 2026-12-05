@@ -1,0 +1,253 @@
+{
+ "code": "PRC-001",
+ "title": "Prayer Chants",
+ "subtitle": "Section 2 of the Garland of Prayers",
+ "date": "2026-12-06",
+ "program": "Satsang Study",
+ "status": "Corrected 6 December 2026 after a page-by-page review. Sanskrit and transliteration of the Guru mantra, the Purnamadah mantra and the Shiva meaning are as supplied and approved.",
+ "pdf": {
+  "desktop": "Vedanta_NZ_Prayer_Chants.pdf",
+  "mobile": "Vedanta_NZ_Prayer_Chants_Mobile.pdf"
+ },
+ "quote": {
+  "head": "Sri Ramakrishna says: The Great Secret",
+  "text": "Renounce everything and call on God. He alone is real; all else is illusory. Without the realization of God everything is futile. This is the great secret.",
+  "source": "The Gospel of Sri Ramakrishna"
+ },
+ "prayers": [
+  {
+   "slide": 3, "code": "PC-01-V01", "kind": "PRAYER CHANT", "deity": "Guru",
+   "name": "Guru mantra (Gurur Brahma)",
+   "sa": ["ॐ गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।", "गुरुः साक्षात् परब्रह्म तस्मै श्री गुरवे नमः ॥"],
+   "tr": ["Oṃ gururbrahmā gururviṣṇuḥ gururdevo maheśvaraḥ |", "guruḥ sākṣāt parabrahma tasmai śrī gurave namaḥ ||"],
+   "meaning": "The Guru is like Brahma, who plants new thoughts in the student's mind; like Vishnu, who nourishes understanding; and like Maheshwara, who destroys negative thoughts: the Supreme Brahman itself. Heartfelt salutations to such a Guru.",
+   "changes": []
+  },
+  {
+   "slide": 4, "code": "PC-02-V01", "kind": "PRAYER CHANT", "deity": "Ganesha",
+   "name": "Ganesha prayer (Vakratunda)",
+   "sa": ["ॐ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।", "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥"],
+   "tr": ["Oṃ vakratuṇḍa mahākāya sūryakoṭi samaprabha |", "nirvighnaṃ kuru me deva sarvakāryeṣu sarvadā ||"],
+   "meaning": "O Lord Ganesha, of huge body (containing the entire universe) and curved trunk, with the brilliance of millions of suns: please make all my undertakings free of obstacles, always.",
+   "was": "O Lord Ganesha of huge body (containing the entire universe ) and curved trunk with the brilliance of millions of suns, please remove the obstacles from all my undertakings, that I may succeed always",
+   "changes": ["Stray space and missing full stop fixed; wording follows nirvighnaṃ kuru ... sarvakāryeṣu sarvadā."]
+  },
+  {
+   "slide": 5, "code": "PC-03-V01", "kind": "PRAYER CHANT", "deity": "Om",
+   "name": "Omkara prayer",
+   "sa": ["ॐकारं बिन्दुसंयुक्तं नित्यं ध्यायन्ति योगिनः ।", "कामदं मोक्षदं चैव ॐकाराय नमो नमः ॥"],
+   "tr": ["Oṃkāraṃ bindu-saṃyuktaṃ nityaṃ dhyāyanti yoginaḥ |", "kāmadaṃ mokṣadaṃ caiva oṃkārāya namo namaḥ ||"],
+   "meaning": "Yogis always meditate on Om together with its bindu, the resonant dot of the nasal sound. Om is the sound symbol of the Supreme. It grants both worldly desires and liberation. Salutations, again and again, to Om.",
+   "was": "Om is the first manifestation of the Supreme, the sound symbol on which devoted yogis always meditate. It grants both worldly needs and spiritual realization. Salutations to Om.",
+   "was_sa": ["ॐ कारं बिन्दुसंयुक्तं नित्यं ध्यायन्ति योगिनः ।", "कामदं मोक्षदं चैव ओंकाराय नमो नमः ॥"],
+   "was_tr": ["Oṃ kāraṃ bindu-saṃyuktaṃ nityaṃ dhyāyanti yoginaḥ |", "kāmadaṃ mokṣadaṃ caiva oṃkārāya namo namaḥ ||"],
+   "changes": ["SANSKRIT: the first word is one word, ॐकारं (Oṃkāraṃ), no longer split as ॐ कारं.", "SANSKRIT: ओंकाराय changed to ॐकाराय to match line 1.", "Meaning now includes the bindu and says namo namaḥ (again and again)."]
+  },
+  {
+   "slide": 6, "code": "PC-04-V01", "kind": "PRAYER CHANT", "deity": "Saraswati",
+   "name": "Saraswati prayer",
+   "sa": ["ॐ सरस्वति नमस्तुभ्यं वरदे कामरूपिणि ।", "विद्यारम्भं करिष्यामि सिद्धिर् भवतु मे सदा ॥"],
+   "tr": ["Oṃ sarasvati namastubhyaṃ varade kāmarūpiṇi |", "vidyārambhaṃ kariṣyāmi siddhir bhavatu me sadā ||"],
+   "meaning": "Salutations to You, O Goddess Saraswati, giver of boons, who takes any form at will. I begin my studies with this prayer to You; may I always attain success.",
+   "was": "O Goddess Saraswati, the embodiment of all noble knowledge and wisdom, my salutations to thee who fulfills all reasonable desires. I start my studies with prayers to you. Please bless me with all success now and in future.",
+   "changes": ["kāmarūpiṇi (takes any form at will) added; varade is giver of boons.", "'Fulfills all reasonable desires' and 'embodiment of all noble knowledge' removed (not in the verse); sadā is always.", "Pronouns for the Goddess capitalised (You)."]
+  },
+  {
+   "slide": 7, "code": "PC-05-V01", "kind": "PRAYER CHANT", "deity": "The Lord",
+   "name": "Saha navavatu (shanti mantra)",
+   "sa": ["ॐ सह नाववतु । सह नौ भुनक्तु ।", "सह वीर्यं करवावहै ।", "तेजस्वि नावधीतम् अस्तु मा विद्विषावहै ॥", "ॐ शान्तिः शान्तिः शान्तिः ॥"],
+   "tr": ["Oṃ saha nāv avatu | saha nau bhunaktu |", "saha vīryaṃ karavāvahai |", "tejasvi nāvadhītam astu mā vidviṣāvahai ||", "Oṃ śāntiḥ śāntiḥ śāntiḥ ||"],
+   "meaning": "May the Lord protect us both, teacher and student; may He nourish us both. May we work together with vigour. May our study be bright and effective; may we never quarrel. May there be peace within us and all around.",
+   "was": "May the Lord protect and nourish us both; may we work with vigour, study well and never quarrel. May there be peace within us and all around.",
+   "changes": ["'Together' (saha) and 'teacher and student' added; tejasvi is bright and effective.", "Pronoun for the Lord capitalised (He)."]
+  },
+  {
+   "slide": 8, "code": "PC-06-V01", "kind": "PRAYER CHANT", "deity": "Gayatri",
+   "name": "Gayatri mantra",
+   "sa": ["ॐ भूर् भुवः स्वः ।", "तत् सवितुर् वरेण्यं भर्गो देवस्य धीमहि ।", "धियो यो नः प्रचोदयात् ॥"],
+   "tr": ["Oṃ bhūr bhuvaḥ svaḥ |", "tat savitur vareṇyaṃ bhargo devasya dhīmahi |", "dhiyo yo naḥ pracodayāt ||"],
+   "meaning": "Oṃ. Earth, atmosphere, heaven: the three realms. We meditate on the adorable radiance of the divine Source of all life, the Light that burns away ignorance and sin. May He inspire and guide our intellect.",
+   "was": "O Lord, giver of life, remover of sorrows, bestower of happiness and projector of the universe, we meditate on your sin-destroying Divine light. May you guide our intellect toward Truth and Dharma.",
+   "changes": ["Verse is in the third person (may He inspire), so 'you/your' replaced.", "The three realms (bhūr bhuvaḥ svaḥ) now named.", "'Toward Truth and Dharma' removed (not in the verse)."]
+  },
+  {
+   "slide": 9, "code": "PC-07-V01", "kind": "PRAYER CHANT", "deity": "Shiva",
+   "name": "Mahamrityunjaya mantra",
+   "sa": ["ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।", "उर्वारुकम् इव बन्धनान् मृत्योर् मुक्षीय मामृतात् ॥", "ॐ ह्रीं नमः शिवाय"],
+   "tr": ["Oṃ tryambakaṃ yajāmahe sugandhiṃ puṣṭi-vardhanam |", "urvārukam iva bandhanān mṛtyor mukṣīya māmṛtāt ||", "Oṃ hrīṃ namaḥ śivāya"],
+   "meaning": "We worship the three-eyed One, who is fragrant and nourishes all; just as a ripe cucumber detaches from its stem, may we be freed from death and bondage toward immortality.",
+   "changes": []
+  },
+  {
+   "slide": 10, "code": "PC-08-V01", "kind": "PRAYER CHANT", "deity": "Sri Ramakrishna",
+   "name": "Offering mantra to Sri Ramakrishna",
+   "sa": ["ॐ ऐं सर्वदेवदेवीस्वरूपाय श्री रामकृष्णाय नमः ।"],
+   "tr": ["Oṃ aiṃ sarva-deva-devī-svarūpāya śrī rāmakṛṣṇāya namaḥ |"],
+   "meaning": "Salutations to Sri Ramakrishna, who is the embodiment of all gods and goddesses.",
+   "changes": []
+  },
+  {
+   "slide": 11, "code": "PC-09-V01", "kind": "PRANAMA MANTRA", "deity": "Sri Ramakrishna",
+   "name": "Pranama mantra to Sri Ramakrishna (Sthapakaya ca dharmasya)",
+   "sa": ["ॐ स्थापकाय च धर्मस्य सर्वधर्मस्वरूपिणे ।", "अवतारवरिष्ठाय रामकृष्णाय ते नमः ॥"],
+   "tr": ["Oṃ sthāpakāya ca dharmasya sarva-dharma-svarūpiṇe |", "avatāra-variṣṭhāya rāmakṛṣṇāya te namaḥ ||"],
+   "meaning": "O Ramakrishna, the founder of universal religion and embodiment of all world religions, noblest of all Divine Incarnations: to You I offer my salutations.",
+   "was": "O Ramakrishna, the founder of religion universal and embodiment of all world religions, to Thee, the noblest of all Divine Incarnations, I offer my salutations",
+   "changes": ["Full stop added; Thee changed to You, to match the rest of the set."]
+  },
+  {
+   "slide": 12, "code": "PC-10-V01", "kind": "PRAYER CHANT", "deity": "Sri Sarada Devi",
+   "name": "Offering mantra to Sri Sarada Devi",
+   "sa": ["ॐ ऐं ह्रीं सर्वदेवदेवीस्वरूपिण्यै श्री सारदादेव्यै नमो नमः ।"],
+   "tr": ["Oṃ aiṃ hrīṃ sarva-deva-devī-svarūpiṇyai śrī sāradā-devyai namo namaḥ |"],
+   "meaning": "Salutations to Sri Sarada Devi, who is the embodiment of all gods and goddesses.",
+   "changes": []
+  },
+  {
+   "slide": 13, "code": "PC-11-V01", "kind": "PRANAMA MANTRA", "deity": "Sri Sarada Devi",
+   "name": "Pranama mantra to Sri Sarada Devi (Jananim Saradam Devim)",
+   "sa": ["जननीं सारदां देवीं रामकृष्णं जगद्गुरुम् ।", "पादपद्मे तयोः श्रित्वा प्रणमामि मुहुर् मुहुः ॥"],
+   "tr": ["jananīṃ sāradāṃ devīṃ rāmakṛṣṇaṃ jagadgurum |", "pādapadme tayoḥ śritvā praṇamāmi muhur muhuḥ ||"],
+   "meaning": "Taking shelter at the feet of Sarada Devi, the Universal Mother, and of Ramakrishna, the teacher of the world, I offer my salutations to Them again and again.",
+   "was": "Taking shelter at the feet of Sarada Devi, the Universal Mother and Ramakrishna the teacher of the world, I offer my salutations to them again and again.",
+   "changes": ["Commas added to separate the two; 'them' capitalised (Them)."]
+  },
+  {
+   "slide": 14, "code": "PC-12-V01", "kind": "PRAYER CHANT", "deity": "Swami Vivekananda",
+   "name": "Offering mantra to Swami Vivekananda",
+   "sa": ["ॐ ऐं शिवस्वरूपाय आचार्यवरिष्ठाय", "स्वामिविवेकानन्दाय नमो नमः ।"],
+   "tr": ["Oṃ aiṃ śiva-svarūpāya ācārya-variṣṭhāya", "svāmi-vivekānandāya namo namaḥ |"],
+   "meaning": "Salutations again and again to Swami Vivekananda, who is the very form of Lord Shiva, the auspicious one, and the foremost of teachers.",
+   "was": "Salutations to Swami Vivekananda, who is of the form of Lord Siva Himself, the auspicious one and greatest philosopher of his age.",
+   "changes": ["ācārya-variṣṭha is foremost of teachers, not greatest philosopher.", "Siva changed to Shiva."]
+  },
+  {
+   "slide": 15, "code": "PC-13-V01", "kind": "PRANAMA MANTRA", "deity": "Swami Vivekananda",
+   "name": "Pranama mantra to Swami Vivekananda (Namah Shri Yatirajaya)",
+   "sa": ["ॐ नमः श्री यतिराजाय विवेकानन्दसूरये ।", "सच्चित्सुखस्वरूपाय स्वामिने तापहारिणे ॥"],
+   "tr": ["Oṃ namaḥ śrī yatirājāya vivekānanda-sūraye |", "saccit-sukha-svarūpāya svāmine tāpa-hāriṇe ||"],
+   "meaning": "Salutations to that king of renouncers and controller of passions, the sage Vivekananda, who is Existence, Consciousness and Bliss itself, the great master and the remover of distress.",
+   "was": "Salutations to that king of renouncers and controller of passions, the sage Vivekananda ; who is Sat – Chit – Ananda (Existence, knowledge, Bliss absolute) Itself, the great master and the remover of distress.",
+   "changes": ["Stray space and spaced en dashes removed; capitals tidied; the Sanskrit says sat-cit-sukha, given as Existence, Consciousness and Bliss."]
+  },
+  {
+   "slide": 16, "code": "PC-14-V01", "kind": "PRANAMA MANTRA", "deity": "Shiva",
+   "name": "Pranama mantra to Shiva",
+   "sa": ["ॐ नमः शिवाय शान्ताय कारणत्रयहेतवे ।", "निवेदयामि चात्मानं त्वं गतिः परमेश्वर ॥"],
+   "tr": ["Oṃ namaḥ śivāya śāntāya kāraṇa-traya-hetave |", "nivedayāmi cātmānaṃ tvaṃ gatiḥ parameśvara ||"],
+   "meaning": "Salutations to Lord Shiva, the embodiment of Divine Peace, who is the cause of the three functions of Creation, Maintenance and Dissolution. I offer myself to You, O Supreme Lord; You alone are my refuge.",
+   "was": "Salutations to Lord Shiva, the embodiment of Divine Peace and Bliss, who is conducting the three functions of Creation, Maintenance and disolution. I offer myself at your feet; for you are the only savior to me.",
+   "changes": ["disolution corrected to Dissolution; savior to refuge (gatiḥ), avoiding the US spelling.", "'At your feet' and 'Bliss' removed (not in the Sanskrit); pronouns for the Lord capitalised."]
+  },
+  {
+   "slide": 17, "code": "PC-15-V01", "kind": "PRANAMA MANTRA", "deity": "Sri Ramachandra",
+   "name": "Pranama mantra to Sri Ramachandra",
+   "sa": ["ॐ श्रीसीतालक्ष्मणभरतशत्रुघ्नहनुमत्समेत", "श्री रामचन्द्रपरब्रह्मणे नमः ।"],
+   "tr": ["Oṃ śrī-sītā-lakṣmaṇa-bharata-śatrughna-hanumat-sameta", "śrī rāmacandra-parabrahmaṇe namaḥ |"],
+   "meaning": "Salutations to Sri Ramachandra, the Supreme Brahman, who is accompanied by Sita Devi, His divine consort, by His brothers Lakshmana, Bharata and Shatrughna, and by the devotee Hanuman.",
+   "was": "Salutations to the Supreme Lord Sri Ramachandra; who is surrounded by Sita Devi, His divine consort, brothers - Lakshmana, Bharata, Shatrughna and devotee Hanuman.",
+   "changes": ["Misplaced semicolon fixed; parabrahman given as the Supreme Brahman."]
+  },
+  {
+   "slide": 18, "code": "PC-16-V01", "kind": "PRAYER CHANT", "deity": "Sri Ramachandra",
+   "name": "Rama prayer (Apadam apahartaram)",
+   "sa": ["ॐ आपदाम् अपहर्तारं दातारं सर्वसम्पदाम् ।", "लोकाभिरामं श्रीरामं भूयो भूयो नमाम्यहम् ॥"],
+   "tr": ["Oṃ āpadām apahartāraṃ dātāraṃ sarva-sampadām |", "lokābhirāmaṃ śrīrāmaṃ bhūyo bhūyo namāmyaham ||"],
+   "meaning": "My repeated salutations to Sri Ramachandra, who protects the devotees from all dangerous situations, bestows all prosperity on them and gives delight to the world at large.",
+   "was": "My repeated salutations to Sri Ramachandra who protects the devotees from all dangerous situations, bestows all prosperity on them and gives delight to the world at large.",
+   "changes": ["Comma added after Ramachandra."]
+  },
+  {
+   "slide": 19, "code": "PC-17-V01", "kind": "PRANAMA MANTRA", "deity": "Hanuman",
+   "name": "Pranama mantra to Hanuman (Yatra yatra raghunatha)",
+   "sa": ["ॐ यत्र यत्र रघुनाथकीर्तनं तत्र तत्र कृतमस्तकाञ्जलिम् ।", "बाष्पवारिपरिपूर्णलोचनं मारुतिं नमत राक्षसान्तकम् ॥"],
+   "tr": ["Oṃ yatra yatra raghu-nātha-kīrtanaṃ tatra tatra kṛta-mastakāñjalim |", "bāṣpa-vāri-paripūrṇa-locanaṃ mārutiṃ namata rākṣasāntakam ||"],
+   "meaning": "Bow to Maruti (Sri Hanuman), the destroyer of demons (the demonic thoughts of the mind), who, with palms joined above his head and eyes brimming with tears, is present wherever Sri Rama's name is glorified.",
+   "was": "I offer my salutations to Maruti (Sri Hanuman) the one who eliminates all demons (demonic thoughts from the mind) and who with his head bowed down, palms folded in adoration and eyes brimming with tears visits all places where Sri Rama's name is glorified.",
+   "changes": ["kṛta-mastakāñjali is palms joined above the head; namata is a call to bow."]
+  },
+  {
+   "slide": 20, "code": "PC-18-V01", "kind": "PRANAMA MANTRA", "deity": "Vasudeva",
+   "name": "Pranama mantra to Vasudeva",
+   "sa": ["ॐ नमो भगवते वासुदेवाय ।"],
+   "tr": ["Oṃ namo bhagavate vāsudevāya |"],
+   "meaning": "Salutations to the Blessed Lord Vasudeva (Sri Krishna).",
+   "was": "Salutations to Lord Vasudeva (Sri Krishna)",
+   "was_sa": ["ॐ नमो भगवते वासुदेवाय नमः ।"],
+   "was_tr": ["Oṃ namo bhagavate vāsudevāya namaḥ |"],
+   "changes": ["SANSKRIT: the final namaḥ removed, giving the standard twelve-syllable mantra.", "Meaning: 'the Blessed Lord' (bhagavate)."]
+  },
+  {
+   "slide": 21, "code": "PC-19-V01", "kind": "PRAYER CHANT", "deity": "Sri Krishna",
+   "name": "Krishna prayers (a) Vasudeva sutam",
+   "sa": ["ॐ वसुदेवसुतं देवं कंसचाणूरमर्दनम् ।", "देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम् ॥"],
+   "tr": ["Oṃ vasudeva-sutaṃ devaṃ kaṃsa-cāṇūra-mardanam |", "devakī-paramānandaṃ kṛṣṇaṃ vande jagad-gurum ||"],
+   "meaning": "I salute Sri Krishna, the spiritual teacher of the world, the son of Vasudeva, the destroyer of Kamsa and Chanura, and the supreme joy of Mother Devaki.",
+   "was": "I salute Sri Krishna the spiritual leader of the world, the son of Vasudeva, the destroyer of demons kamsa and Chaanura and the Supreme Bliss of mother Devaki.",
+   "changes": ["Kamsa, Chanura and Mother Devaki capitalised and spelled consistently."]
+  },
+  {
+   "slide": 22, "code": "PC-19-V02", "kind": "PRAYER CHANT", "deity": "Sri Krishna",
+   "name": "Krishna prayers (b) Mukam karoti",
+   "sa": ["ॐ मूकं करोति वाचालं पङ्गुं लङ्घयते गिरिम् ।", "यत्कृपा तम् अहं वन्दे परमानन्दमाधवम् ॥"],
+   "tr": ["Oṃ mūkaṃ karoti vācālaṃ paṅguṃ laṅghayate girim |", "yat-kṛpā tam ahaṃ vande paramānanda-mādhavam ||"],
+   "meaning": "My salutations to Lord Madhava (Sri Krishna), who is Supreme Bliss itself, by whose grace the mute become eloquent and the lame leap over a mountain.",
+   "was": "My salutations to Lord Madhava (Sri Krishna), the giver of Bliss, by whose grace the mute becomes eloquent and lame jumps across the mountains",
+   "changes": ["paramānanda-mādhava is Madhava who is Supreme Bliss itself; girim is singular; grammar and full stop fixed."]
+  },
+  {
+   "slide": 23, "code": "PC-20-V01", "kind": "PRANAMA MANTRA", "deity": "Durga",
+   "name": "Pranama mantra to Durga",
+   "sa": ["ॐ दुर्गतिनाशिन्यै सन्मतिदायिन्यै", "दुं दुर्गायै देव्यै नमो नमः ।"],
+   "tr": ["Oṃ durgati-nāśinyai sanmati-dāyinyai", "duṃ durgāyai devyai namo namaḥ |"],
+   "meaning": "Salutations again and again to Divine Mother Durga Devi, the remover of all misfortune and problems of life and the giver of right understanding, keen intellect and clear thinking. Duṃ is Her seed sound (bīja).",
+   "was": "Salutations to Divine Mother Durga Devi, the remover of all problems of life and giver of keen intellect with clearer thinking.",
+   "was_sa": ["ॐ दुर्गतिनाशिन्यै सन्मतिदायिन्यै", "दुम् दुर्गायै देव्यै नमो नमः ।"],
+   "was_tr": ["Oṃ durgati-nāśinyai sanmati-dāyinyai", "dum durgāyai devyai namo namaḥ |"],
+   "changes": ["SANSKRIT: दुम् / dum changed to दुं / duṃ, matching aiṃ and hrīṃ elsewhere.", "Meaning: namo namaḥ, sanmati as right understanding, and the seed sound named."]
+  },
+  {
+   "slide": 24, "code": "PC-21-V01", "kind": "PRAYER CHANT", "deity": "Divine Mother",
+   "name": "Sarvamangala-mangalye (Devi prayer)",
+   "sa": ["ॐ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके ।", "शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥", "जय नारायणि नमोऽस्तु ते"],
+   "tr": ["Oṃ sarva-maṅgala-māṅgalye śive sarvārtha-sādhike |", "śaraṇye tryambake gauri nārāyaṇi namo’stu te ||", "jaya nārāyaṇi namo’stu te"],
+   "meaning": "O most auspicious of all that is auspicious; O Shivā, the Auspicious One, who fulfils all aims; O refuge of all, three-eyed Gauri, Narayani: our salutations to You. Victory to Narayani; salutations to You.",
+   "was": "O most auspicious of the auspicious, who fulfils all prayers, the one refuge of all, three-eyed consort of Shiva, Gauri, Narayani: our salutations to you.",
+   "changes": ["śive (O Shivā, the Auspicious One) and tryambake (three-eyed) are now separate; the refrain jaya nārāyaṇi is translated.", "Pronoun for the Divine Mother capitalised (You).", "Transliteration apostrophe changed from ' to ’ (avagraha)."]
+  },
+  {
+   "slide": 25, "code": "PC-22-V01", "kind": "PRAYER CHANT", "deity": "The Lord",
+   "name": "Asato ma sad gamaya",
+   "sa": ["ॐ असतो मा सद् गमय ।", "तमसो मा ज्योतिर् गमय ।", "मृत्योर् मा अमृतं गमय ।", "ॐ शान्तिः शान्तिः शान्तिः ॥"],
+   "tr": ["Oṃ asato mā sad gamaya |", "tamaso mā jyotir gamaya |", "mṛtyor mā amṛtaṃ gamaya |", "Oṃ śāntiḥ śāntiḥ śāntiḥ ||"],
+   "meaning": "O Lord, lead me from the unreal to the Real, from the darkness of ignorance to the light of knowledge, from death to immortality.",
+   "was": "O Lord, lead me from the unreal to the Real, from the darkness of ignorance to the light of knowledge, from death to everlasting divine peace and bliss.",
+   "changes": ["amṛta given as immortality, as in the Shiva mantra."]
+  },
+  {
+   "slide": 26, "code": "PC-23-V01", "kind": "PRAYER CHANT", "deity": "All Beings",
+   "name": "Sarve bhavantu sukhinah",
+   "sa": ["ॐ सर्वे भवन्तु सुखिनः । सर्वे सन्तु निरामयाः ।", "सर्वे भद्राणि पश्यन्तु । मा कश्चिद् दुःखभाग् भवेत् ॥"],
+   "tr": ["Oṃ sarve bhavantu sukhinaḥ | sarve santu nirāmayāḥ |", "sarve bhadrāṇi paśyantu | mā kaścid duḥkha-bhāg bhavet ||"],
+   "meaning": "Om. May all be happy. May all be free from illness. May all see what is good. May no one suffer sorrow.",
+   "changes": ["Label changed from The Lord to All Beings (a universal wish, not addressed to the Lord)."]
+  },
+  {
+   "slide": 27, "code": "PC-24-V01", "kind": "PRAYER CHANT", "deity": "Brahman",
+   "name": "Purnamadah purnamidam",
+   "sa": ["ॐ पूर्णमदः पूर्णमिदं पूर्णात्पूर्णमुदच्यते ।", "पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते ॥", "ॐ शान्तिः शान्तिः शान्तिः ॥"],
+   "tr": ["Oṃ pūrṇamadaḥ pūrṇamidaṃ pūrṇātpūrṇamudacyate |", "pūrṇasya pūrṇamādāya pūrṇamevāvaśiṣyate ||", "Oṃ śāntiḥ śāntiḥ śāntiḥ ||"],
+   "meaning": "The invisible is Infinite, and the visible is Infinite. The universe has come forth from the Infinite, yet the Infinite remains the same.",
+   "changes": []
+  },
+  {
+   "slide": 28, "code": "PC-25-V01", "kind": "PRAYER CHANT", "deity": "Brahman",
+   "name": "Brahmarpanam (meal prayer)",
+   "sa": ["ब्रह्मार्पणं ब्रह्म हविर् ब्रह्माग्नौ ब्रह्मणा हुतम् ।", "ब्रह्मैव तेन गन्तव्यं ब्रह्मकर्मसमाधिना ॥", "हरिः ॐ तत् सत्"],
+   "tr": ["brahmārpaṇaṃ brahma havir brahmāgnau brahmaṇā hutam |", "brahmaiva tena gantavyaṃ brahma-karma-samādhinā ||", "hariḥ Oṃ tat sat"],
+   "meaning": "The act of offering is Brahman; the offering is Brahman; it is offered by Brahman into the fire that is Brahman. One who sees Brahman in every action reaches Brahman alone. As a grace before meals: may this meal become an offering that leads us to Brahman. Hari Om, Tat Sat: the Lord, Om, That alone is Real.",
+   "was": "The offering is Brahman, the oblation is Brahman, the fire is Brahman. One who sees Brahman in every action reaches Brahman. May this meal become an offering that leads us to Brahman.",
+   "changes": ["The offerer (brahmaṇā hutam) added, so all four are Brahman; the meal sentence marked as an application; hariḥ Oṃ tat sat translated."]
+  }
+ ]
+}

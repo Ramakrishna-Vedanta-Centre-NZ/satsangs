@@ -15,3 +15,4 @@ The library with summaries, reflection questions, recordings and the question fo
 | [SAT-003](SAT-003/) | A Year of Growth: Looking Back, Looking Forward (year-end satsang, with the [self-review tool](SAT-003/self-review/) and handbook) | 6 December 2026 |
 | [HVM-003](HVM-003/) | Free Will and Divine Will: Am I the Doer? (Hamilton satsang; [interactives](HVM-003/interactives/)) | 9 December 2026 |
 | [RET-001](RET-001/) | Yajña: The Spirit of Seva (NZICA Wellness Retreat, Session 1; [study paper](RET-001/article/)) | 15 November 2026 |
+| [PRC-001](PRC-001/) | Prayer Chants: Sanskrit, transliteration and meaning, with desktop and mobile PDFs (Section 2 of the Garland of Prayers; [corrections log](PRC-001/CORRECTIONS.md)) | 6 December 2026 |
