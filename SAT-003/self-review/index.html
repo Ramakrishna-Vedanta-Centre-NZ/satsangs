@@ -157,7 +157,7 @@ function radar(){
  '<div class="note" style="text-align:center"><b style="color:#6B1414">Solid maroon</b>: '+Y+' &nbsp; <b style="color:#9C6B14">Dashed gold</b>: target for '+N+'</div>';
 }
 function scale(id,which,val){
- var isT=which==='t',r=D.r[id]||0,min=isT?(r||1):1,set=isT?!!D.t[id]:!!D.r[id],v=isT?(D.t[id]||r||1):(D.r[id]||1);
+ var isT=which==='t',r=D.r[id]||0,min=1,set=isT?!!D.t[id]:!!D.r[id],v=isT?(D.t[id]||r||1):(D.r[id]||1);
  var dis=isT&&!r;
  var h='<div class="rng'+(isT?' tg':'')+(set?' set':'')+(dis?' dis':'')+'"><input type="range" min="'+min+'" max="10" step="1" value="'+v+'" data-id="'+id+'" data-w="'+which+'"'+(dis?' disabled':'')+' aria-label="'+(isT?'Target for '+N:'Rating for '+Y)+' out of 10">';
  h+='<output>'+(set?v:(isT?(dis?'':'same'):'?'))+'</output></div>';
@@ -273,8 +273,9 @@ function bind(){
  var app=document.getElementById('app');
  app.querySelectorAll('.rng input').forEach(function(el){
   var id=el.dataset.id,w=el.dataset.w;
-  function live(){var o=el.parentNode.querySelector('output');o.textContent=el.value}
-  function commit(){var v=+el.value;
+  function clamp(){if(w==='t'){var rr=D.r[id]||1;if(+el.value<rr)el.value=rr}}
+  function live(){clamp();var o=el.parentNode.querySelector('output');o.textContent=el.value}
+  function commit(){clamp();var v=+el.value;
    if(w==='r'){D.r[id]=v;if(D.t[id]&&D.t[id]<v)D.t[id]=v}else{if(v<(D.r[id]||1))v=D.r[id]||1;D.t[id]=v}
    save();var y=window.scrollY;render();window.scrollTo(0,y)}
   el.oninput=live;el.onchange=commit;el.onpointerup=commit;el.onkeyup=function(e){if(/Arrow|Home|End|Page/.test(e.key))commit()};
