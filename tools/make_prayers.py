@@ -109,6 +109,8 @@ header.hero p{font-size:14px;opacity:.92;margin-top:6px}
 .src{font-size:11.5px;color:#8a7763;margin-top:10px}
 footer{text-align:center;font-size:12.5px;color:#8a7763;margin-top:30px}
 @media(min-width:700px){.sa{font-size:28px}}
+html.embed header.hero,html.embed .dl,html.embed footer{display:none}
+html.embed .wrap{padding-top:6px}
 @media print{.dl,.toc{display:none}.pc{break-inside:avoid}}
 """ % dict(cream=CREAM, maroon=MAROON, gold=GOLD)
 
@@ -125,6 +127,7 @@ def reading_page(d):
 <meta property="og:description" content="Section 2 of the Garland of Prayers, Ramakrishna Vedanta Centre NZ. Read online or download the PDFs.">
 <meta property="og:url" content="%(base)s">
 %(fonts)s
+<script>try{if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")}catch(e){}</script>
 <style>%(css)s</style></head><body><div class="wrap">
 <header class="hero"><img src="../assets/vedantanz-logo.png" alt="Ramakrishna Vedanta Centre NZ"><h1>%(title)s</h1><p>%(sub)s</p></header>
 <section class="dl"><h2>Download the prayer chants</h2>
