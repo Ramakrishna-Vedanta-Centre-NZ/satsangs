@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Now playing</title>
+<style>body{margin:0;background:#000;height:100vh;height:100dvh;display:flex;flex-direction:column}video{flex:1;min-height:0;width:100%}a{align-self:center;margin:10px;background:#ffb347;color:#0d1530;border-radius:10px;padding:12px 28px;font:bold 15px system-ui;text-decoration:none}</style></head><body>
+<video controls autoplay playsinline></video><a href="program.html">☰ Menu</a>
+<script>var ok=['sri-sarada-nama-sankirtanam.mp4','sri-ramakrishna-nama-sankirtanam.mp4','arati-khandana-sarva-mangala.mp4'],f=new URLSearchParams(location.search).get('v'),v=document.querySelector('video');if(ok.includes(f)){v.src=f;v.onended=function(){location.replace('program.html')}}else location.replace('program.html')</script></body></html>
