@@ -24,7 +24,7 @@ def rk_lines():
     L=[("r",x) for x in RR*2]
     for i,x in enumerate(rk(),1):
         L.append((i,x))
-        if i==19: L.append((19.5,"jaganmātṛ-darśanāya roruvan"))
+        if i==19: L.append((19.5,"jaganmātṛ-darśanāya roruvan hi"))
         if i in ENDS: L+=[("r",x) for x in RR]
     return L+[("r",x) for x in RR]
 if __name__=="__main__":
