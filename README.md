@@ -16,3 +16,4 @@ The library with summaries, reflection questions, recordings and the question fo
 | [HVM-003](HVM-003/) | Free Will and Divine Will: Am I the Doer? (Hamilton satsang; [interactives](HVM-003/interactives/)) | 9 December 2026 |
 | [RET-001](RET-001/) | Yajña: The Spirit of Seva (NZICA Wellness Retreat, Session 1; [study paper](RET-001/article/)) | 15 November 2026 |
 | [PRC-001](PRC-001/) | Prayer Chants: Sanskrit, transliteration and meaning, with desktop and mobile PDFs (Section 2 of the Garland of Prayers; [corrections log](PRC-001/CORRECTIONS.md)) | 6 December 2026 |
+| [Festivals](festivals/2027-01-01-holy-mother-kalpataru/) | Nama Sankirtana sing-along films: Sri Sarada Devi and Sri Ramakrishna (Holy Mother's Birthday and Kalpataru Day) | 1 January 2027 |
